@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict'
+import { createServer } from 'node:http'
+import { existsSync, mkdirSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
+import { join, resolve, extname, sep } from 'node:path'
+import { root, selectedLabs } from './labs.mjs'
+import { launchBrowser, waitForDrawing } from './browser.mjs'
+
+const dist = resolve(root, 'dist')
+const qa = join(root, '.qa')
+mkdirSync(qa, { recursive: true })
+const types = {'.html':'text/html', '.css':'text/css', '.js':'text/javascript', '.svg':'image/svg+xml', '.png':'image/png', '.woff2':'font/woff2', '.json':'application/json'}
+const server = createServer(async (req,res) => {
+  try {
+    const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
+    const file = resolve(dist, '.' + path + (path.endsWith('/') ? 'index.html' : ''))
+    if (!file.startsWith(dist + sep)) { res.writeHead(403).end(); return }
+    const body = await readFile(file)
+    res.writeHead(200, {'Content-Type': types[extname(file)] || 'application/octet-stream'}).end(body)
+  } catch { res.writeHead(404).end() }
+})
+const browser = await launchBrowser()
+try {
+  await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok))
+  const home = 'http://127.0.0.1:' + server.address().port + '/'
+  const desktop = {width:1440,height:900}
+  const page = await browser.newPage({viewport:desktop})
+  const errors = []
+  page.on('pageerror', e=>errors.push(e.message))
+  page.on('console', m=>{if (m.type()==='error') errors.push(m.text())})
+  page.on('response', r=>{if (r.status()>=400) errors.push(r.status()+' '+r.url())})
+  const fits = async () => assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow')
+  const cards = page.locator('article')
+  await page.goto(home)
+  for (const theme of ['light','dark']) {
+    if (theme==='dark') await page.keyboard.press('t')
+    await page.locator('html[data-theme="'+theme+'"]').waitFor()
+    await page.evaluate(()=>document.fonts.ready)
+    await fits()
+    await page.screenshot({path:join(qa,'portal-'+theme+'-1440.png')})
+  }
+  await page.reload()
+  await page.locator('html[data-theme="dark"]').waitFor()
+  await page.getByRole('button',{name:'切换主题'}).click()
+  for (const [name,count] of [['已上线',3],['筹建中',2],['全部',5]]) {
+    await page.getByRole('button',{name:new RegExp(name)}).click()
+    assert.equal(await cards.count(),count)
+  }
+  const domain = page.getByLabel('按研究领域筛选')
+  await domain.selectOption('线性代数')
+  assert.equal(await cards.count(),1)
+  assert.equal(await cards.first().getAttribute('data-lab'),'matrix')
+  await domain.selectOption('')
+  await page.setViewportSize({width:390,height:844})
+  await fits()
+  assert.equal(await page.locator('.grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1)
+  await page.setViewportSize(desktop)
+  for (const id of selectedLabs()) {
+    if (!existsSync(join(dist,id,'index.html'))) continue
+    await page.locator('[data-lab="'+id+'"] .enter').click()
+    await page.waitForURL(home+id+'/')
+    await waitForDrawing(page)
+    const back = page.getByRole('link',{name:'← 总览',exact:true})
+    await back.waitFor()
+    if (id === 'mcmc' || id === 'matrix') {
+      assert.equal(await page.locator('header').first().evaluate(el=>el.offsetHeight),52)
+    }
+    await back.click()
+    await page.waitForURL(home)
+    await page.getByRole('heading',{level:1}).waitFor()
+    await page.goto(home+id+'/?embed=1')
+    await waitForDrawing(page)
+    assert.equal(await back.count(),0)
+    await page.goto(home)
+    console.log('Verified navigation and canvas for '+id)
+  }
+  assert.deepEqual(errors,[])
+  console.log('Desktop, mobile, themes, filters and error checks passed.')
+} finally {
+  await browser.close()
+  if (server.listening) await new Promise(ok=>server.close(ok))
+}

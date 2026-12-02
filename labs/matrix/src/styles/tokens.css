@@ -1,0 +1,54 @@
+[data-theme='ivory'] {
+  --bg-canvas: #faf7f2;
+  --bg-panel: #f4efe6;
+  --bg-header: #f7f3ec;
+  --bg-hud: rgba(250, 247, 242, 0.88);
+  --bg-control: #ede7dc;
+  --bg-control-hover: #e4ddd0;
+  --border: #ddd5c7;
+  --border-subtle: #eae3d7;
+  --ink-primary: #191815;
+  --ink-secondary: #565148;
+  --ink-muted: #8a8377;
+  --grid-ref-minor: rgba(25, 24, 21, 0.055);
+  --grid-ref-major: rgba(25, 24, 21, 0.13);
+  --grid-axis: rgba(25, 24, 21, 0.36);
+  --grid-trans-minor: rgba(26, 102, 134, 0.14);
+  --grid-trans-major: rgba(26, 102, 134, 0.34);
+  --math-i-hat: #118a62;
+  --math-j-hat: #d1483e;
+  --math-k-hat: #c68516;
+  --math-eigen1: #c47b12;
+  --math-eigen2: #7a4bb8;
+  --math-vector-b: #1d639b;
+  --math-residual: #bc355c;
+  --math-area-pos: rgba(17, 138, 98, 0.14);
+  --math-area-neg: rgba(209, 72, 62, 0.16);
+}
+[data-theme='obsidian'] {
+  --bg-canvas: #090d16;
+  --bg-panel: #0d1320;
+  --bg-header: #0b101c;
+  --bg-hud: rgba(13, 19, 32, 0.84);
+  --bg-control: #151d2f;
+  --bg-control-hover: #1e2940;
+  --border: rgba(226, 232, 240, 0.12);
+  --border-subtle: rgba(226, 232, 240, 0.06);
+  --ink-primary: #f2efe9;
+  --ink-secondary: #a2adbf;
+  --ink-muted: #637086;
+  --grid-ref-minor: rgba(242, 239, 233, 0.045);
+  --grid-ref-major: rgba(242, 239, 233, 0.11);
+  --grid-axis: rgba(242, 239, 233, 0.32);
+  --grid-trans-minor: rgba(88, 196, 221, 0.14);
+  --grid-trans-major: rgba(88, 196, 221, 0.36);
+  --math-i-hat: #3bd4a2;
+  --math-j-hat: #ff6b6b;
+  --math-k-hat: #f7b955;
+  --math-eigen1: #f7c948;
+  --math-eigen2: #b886f8;
+  --math-vector-b: #58c4dd;
+  --math-residual: #ff5c8a;
+  --math-area-pos: rgba(59, 212, 162, 0.17);
+  --math-area-neg: rgba(255, 107, 107, 0.19);
+}

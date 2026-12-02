@@ -1,0 +1,14 @@
+{
+  "name": "interactive-labs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-all.mjs",
+    "capture:previews": "node scripts/capture-previews.mjs",
+    "verify:hub": "node scripts/verify-hub.mjs",
+    "test:all": "npm --prefix labs/mcmc test && npm --prefix labs/matrix test && npm --prefix labs/dependence test"
+  },
+  "devDependencies": {
+    "playwright-core": "1.56.1"
+  }
+}

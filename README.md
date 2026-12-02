@@ -1,0 +1,39 @@
+# 科研数学与方法直觉实验室 · Interactive Labs Atlas
+
+从一个研究问题进入实验室，改变参数并观察结果。图集收录贝叶斯 MCMC、矩阵几何以及非独立性与伪重复三个交互实验室。信息论与贝叶斯先验、神经信号处理两个实验室正在筹建。[打开图集 / Open the atlas](https://sonia1maslova.github.io/interactive-labs/)
+
+Explore sampling, linear transformations and dependence through interactive experiments. Filter the catalogue by status or field, or follow a preset link directly into a lab. Press **T** to switch the portal theme.
+
+## 本地运行 / Local use
+
+使用 Node.js 24。在仓库根目录执行以下命令。Install each package once, then test and build the static site.
+
+```sh
+npm install --no-audit --no-fund
+npm --prefix portal install --no-audit --no-fund
+npm --prefix labs/mcmc install --no-audit --no-fund
+npm --prefix labs/matrix install --no-audit --no-fund
+npm --prefix labs/dependence install --no-audit --no-fund
+npm run test:all
+npm run build
+npm run verify:hub
+python -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+在浏览器打开 `http://127.0.0.1:8000/`。The built site uses local assets and runs without an internet connection. For portal-only development, use `npm --prefix portal run dev`.
+
+## 结构 / Architecture
+
+| 路径 / Path | 用途 / Role |
+| --- | --- |
+| `portal/src/data/labs.ts` | 目录内容、上线状态、预设入口 / Catalogue entries, status and preset links |
+| `portal/public/previews/` | 1440 × 900 实机截图 / Captured lab previews |
+| `labs/<id>/` | 独立安装、测试与构建的实验室 / Self-contained lab package |
+| `scripts/` | 组装站点、截图与浏览器检查 / Packaging, capture and browser checks |
+| `dist/` | 门户位于根目录，每个实验室有独立子目录 / Deployable Pages artifact |
+
+更新预览时先构建实验室，再运行 `npm run capture:previews` 和 `npm run build`。截图与验收使用本机 Chrome 或 Edge，可通过 `CHROME_PATH` 指定浏览器。浏览器验收会在 `.qa/` 中保存明暗两套门户截图。
+
+To build a subset, use `npm run build -- --labs=mcmc,matrix` or `npm run build -- --skip=dependence`. The same selection flags work for preview capture. A partial build keeps the full catalogue and packages only the selected labs.
+
+新增实验室时，在 `labs/` 下添加软件包，在门户注册表中填写入口与研究问题，并同步更新截图预设、测试和部署清单。Each lab has its own release directory, so exhibits can be split or merged as research questions evolve. GitHub Actions tests all three labs and deploys the static build on pushes to main or manual dispatch.
