@@ -9,7 +9,12 @@ export const queries = {
   dependence: 'module=spatial&preset=smooth_null&theme=light',
 }
 
-export const trackQueries = { 'linear-algebra': '#/' }
+export const trackQueries = {
+  'linear-algebra': '#/',
+  'bayesian-info': '#/',
+  'statistical-inference': '#/',
+  'signal-dynamics': '#/',
+}
 
 function select(kind, args) {
   const registry = kind === 'labs' ? queries : trackQueries

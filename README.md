@@ -1,12 +1,23 @@
 # 科研数学与方法直觉实验室 · Interactive Labs Atlas
 
-从一个研究问题进入实验室，改变参数并观察结果。图集收录一本逐章交互读本和五个独立实验室。[打开图集 / Open the atlas](https://sonia1maslova.github.io/interactive-labs/)
+从一个研究问题进入实验室，改变参数并观察结果。图集收录四本逐章交互读本和五个独立实验室。[打开图集 / Open the atlas](https://sonia1maslova.github.io/interactive-labs/)
 
 Explore sampling, linear transformations, dependence, information theory and neural signals through interactive experiments. Filter the catalogue by status or field, or follow a preset link directly into a lab. Press **T** to switch the portal theme.
 
-专题 I 从线性变换讲到高维几何，共七章。[进入线性代数、矩阵分解与高维几何读本](https://sonia1maslova.github.io/interactive-labs/tracks/linear-algebra/)
+## 基础交互专题 / Foundations Interactive Tracks
+
+每本读本有七章，可以按顺序学习，也可以从门户直接进入某一章。
+
+| 专题 | 读本 |
+| --- | --- |
+| I | [线性代数、矩阵分解与高维几何](https://sonia1maslova.github.io/interactive-labs/tracks/linear-algebra/) |
+| II | [概率论、信息论与贝叶斯推断](https://sonia1maslova.github.io/interactive-labs/tracks/bayesian-info/) |
+| III | [统计推断、实验设计与因果图](https://sonia1maslova.github.io/interactive-labs/tracks/statistical-inference/) |
+| IV | [信号处理、频谱与神经动力学](https://sonia1maslova.github.io/interactive-labs/tracks/signal-dynamics/) |
 
 专题与实验台共用数学准确性、教学顺序和视觉设计规范。[编辑与工程原则](./EDITORIAL_PRINCIPLES.md)
+
+## 独立实验室 / Standalone Labs
 
 | 编号 | 实验室 |
 | --- | --- |
@@ -29,6 +40,9 @@ npm --prefix labs/dependence install --no-audit --no-fund
 npm --prefix labs/info-prior install --no-audit --no-fund
 npm --prefix labs/neural-signal install --no-audit --no-fund
 npm --prefix tracks/linear-algebra install --no-audit --no-fund
+npm --prefix tracks/bayesian-info install --no-audit --no-fund
+npm --prefix tracks/statistical-inference install --no-audit --no-fund
+npm --prefix tracks/signal-dynamics install --no-audit --no-fund
 npm run test:all
 npm run build
 npm run verify:hub
@@ -42,7 +56,7 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 | 路径 / Path | 用途 / Role |
 | --- | --- |
 | `portal/src/data/labs.ts` | 目录内容、上线状态、预设入口 / Catalogue entries, status and preset links |
-| `portal/public/previews/` | 1440 × 900 实机截图 / Captured lab previews |
+| `portal/public/previews/` | 1440 × 900 实机截图 / Captured track and lab previews |
 | `portal/src/data/tracks.ts` | 专题状态、章节跳转与配套实验台 |
 | `tracks/<id>/` | 独立安装、测试与构建的多章交互读本 |
 | `labs/<id>/` | 独立安装、测试与构建的实验室 / Self-contained lab package |
@@ -53,4 +67,4 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 To build a subset, use `npm run build -- --labs=mcmc,matrix` for labs, `npm run build -- --tracks=linear-algebra` for a track, or `npm run build -- --skip=dependence` for all other entries. The same selection flags work for preview capture. A partial build keeps the full catalogue and packages only the selected packages. Combine `--labs=` and `--tracks=` to include both kinds.
 
-新增实验室时，在 `labs/` 下添加软件包，在门户注册表中填写入口与研究问题，并同步更新截图预设、测试和部署清单。Each lab has its own release directory, so exhibits can be split or merged as research questions evolve. GitHub Actions tests all five labs and Track I and deploys the static build on pushes to main or manual dispatch.
+新增实验室时，在 `labs/` 下添加软件包，在门户注册表中填写入口与研究问题，并同步更新截图预设、测试和部署清单。Each lab has its own release directory, so exhibits can be split or merged as research questions evolve. GitHub Actions tests all five labs and all four tracks and deploys the static build on pushes to main or manual dispatch.

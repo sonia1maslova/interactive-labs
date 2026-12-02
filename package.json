@@ -6,7 +6,7 @@
     "build": "node scripts/build-all.mjs",
     "capture:previews": "node scripts/capture-previews.mjs",
     "verify:hub": "node scripts/verify-hub.mjs",
-    "test:all": "npm --prefix labs/mcmc test && npm --prefix labs/matrix test && npm --prefix labs/dependence test && npm --prefix labs/info-prior test && npm --prefix labs/neural-signal test && npm --prefix tracks/linear-algebra test"
+    "test:all": "npm --prefix labs/mcmc test && npm --prefix labs/matrix test && npm --prefix labs/dependence test && npm --prefix labs/info-prior test && npm --prefix labs/neural-signal test && npm --prefix tracks/linear-algebra test && npm --prefix tracks/bayesian-info test && npm --prefix tracks/statistical-inference test && npm --prefix tracks/signal-dynamics test"
   },
   "devDependencies": {
     "playwright-core": "1.56.1"

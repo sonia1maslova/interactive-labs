@@ -43,26 +43,27 @@ function FeaturedTrack({track}: {track: Extract<Track, {status: 'live'}>}) {
       <p className="track-summary">{track.summary}</p>
       <p className="tags">{track.tags.join('　·　')}</p>
       <div className="chapter-jumps">{track.chapterLinks.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</div>
-      <div className="links"><a className="enter" href={track.href}>进入专题读本 →</a><TrackLinks links={track.companionLabs}/></div>
+      <div className="links"><a className="enter" href={track.href}>进入专题读本 →</a><div className="jumps"><TrackLinks links={track.companionLabs}/></div></div>
     </div>
   </article>
 }
 
 function TracksSection() {
   const liveTracks = tracks.filter(track => track.status === 'live')
+  const upcomingTracks = tracks.filter(track => track.status === 'upcoming')
   return <section className="tracks-section" aria-label="系统化交互专题">
     <div className="section-head"><small lang="en">INTERACTIVE TRACKS</small><h2>系统化交互专题</h2><p>每章聚焦一个问题，从图形直觉逐步推导到数学表达。</p></div>
     <div className={'tracks-live' + (liveTracks.length > 1 ? ' multi' : '')}>
       {liveTracks.map(track => <FeaturedTrack key={track.id} track={track}/>)}
     </div>
-    <div className="tracks-roadmap">{tracks.filter(track => track.status === 'upcoming').map(track =>
+    {upcomingTracks.length > 0 && <div className="tracks-roadmap">{upcomingTracks.map(track =>
       <article className="track-upcoming" key={track.id} data-track={track.id}>
         <div className="caption"><b>专题 {track.roman}</b><span className="status">筹建中</span></div>
         <p className="en" lang="en">{track.en}</p><h3>{track.title}</h3>
         <p className="track-summary">{track.summary}</p>
         <p className="tags">{track.tags.join('　·　')}</p>
         <div className="links"><span>先行实验台：</span><TrackLinks links={track.companionLabs}/></div>
-      </article>)}</div>
+      </article>)}</div>}
   </section>
 }
 

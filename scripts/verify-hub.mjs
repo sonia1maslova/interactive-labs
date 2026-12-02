@@ -81,12 +81,19 @@ try {
     await page.goto(home)
     console.log('Verified navigation and canvas for '+id)
   }
-  const featured = page.locator('[data-track="linear-algebra"]')
-  await featured.waitFor({state:'visible'})
-  assert.equal(await page.locator('.tracks-roadmap [data-track]').count(),3)
-  if (selectedTracks().includes('linear-algebra')) {
-    const url = home + 'tracks/linear-algebra/'
-    await featured.locator('.enter').click()
+  const chapters = {
+    'linear-algebra': ['03-regularization', '给系数画一个预算圈'],
+    'bayesian-info': ['05-hierarchical', '层级模型与部分池化'],
+    'statistical-inference': ['06-causal-dag', '控制 Z 之后发生了什么？'],
+    'signal-dynamics': ['06-phase-plane', '把变化率画成一张地图'],
+  }
+  await page.locator('.tracks-live [data-track]').first().waitFor()
+  assert.equal(await page.locator('.tracks-live [data-track]').count(),4)
+  assert.equal(await page.locator('.tracks-roadmap').count(),0)
+  for (const id of selectedTracks()) {
+    const [slug, title] = chapters[id]
+    const url = home + 'tracks/' + id + '/'
+    await page.locator('[data-track="'+id+'"] .enter').click()
     await page.waitForURL(url)
     await waitForDrawing(page)
     await fits()
@@ -95,9 +102,9 @@ try {
     await page.setViewportSize({width:390,height:844})
     await fits()
     await page.setViewportSize(desktop)
-    await page.goto(url + '#/03-regularization')
+    await page.goto(url + '#/' + slug)
     await waitForDrawing(page)
-    await page.getByRole('heading',{level:1,name:'给系数画一个预算圈',exact:true}).waitFor()
+    await page.getByRole('heading',{level:1,name:title,exact:true}).waitFor()
     await back.click()
     await page.waitForURL(home)
     await page.getByRole('heading',{level:1,name:'交互实验室图集',exact:true}).waitFor()
@@ -105,7 +112,7 @@ try {
     await waitForDrawing(page)
     assert.equal(await back.count(),0)
     await page.goto(home)
-    console.log('Verified Track I overview, regularization chapter, return link and embed mode.')
+    console.log('Verified '+id+' overview, '+slug+' chapter, return link and embed mode.')
   }
   assert.deepEqual(errors,[])
   console.log('Desktop, mobile, themes, filters and error checks passed.')
