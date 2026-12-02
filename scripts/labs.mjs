@@ -9,14 +9,38 @@ export const queries = {
   dependence: 'module=spatial&preset=smooth_null&theme=light',
 }
 
-export function selectedLabs(args = process.argv.slice(2)) {
-  let selected = Object.keys(queries)
+export const trackQueries = { 'linear-algebra': '#/' }
+
+function select(kind, args) {
+  const registry = kind === 'labs' ? queries : trackQueries
+  const other = kind === 'labs' ? 'tracks' : 'labs'
+  let selected = Object.keys(registry)
+  let ownFlag = false
+  let otherFlag = false
   for (const arg of args) {
-    const match = /^--(labs|skip)=([a-z,-]+)$/.exec(arg)
+    const match = /^--(labs|tracks|skip)=([a-z0-9,-]+)$/.exec(arg)
     if (!match) throw Error('Unknown argument: ' + arg)
-    const ids = match[2].split(',')
-    if (ids.some(id => !Object.hasOwn(queries, id))) throw Error('Unknown lab in ' + arg)
-    selected = selected.filter(id => match[1] === 'labs' ? ids.includes(id) : !ids.includes(id))
+    const [, flag, value] = match
+    const ids = value.split(',')
+    for (const id of ids) {
+      const valid = (flag !== 'tracks' && Object.hasOwn(queries, id)) ||
+        (flag !== 'labs' && Object.hasOwn(trackQueries, id))
+      if (!valid) throw Error('Unknown id in ' + arg)
+    }
+    if (flag === other) otherFlag = true
+    if (flag === kind) {
+      ownFlag = true
+      selected = selected.filter(id => ids.includes(id))
+    }
+    if (flag === 'skip') selected = selected.filter(id => !ids.includes(id))
   }
-  return selected
+  return otherFlag && !ownFlag ? [] : selected
+}
+
+export function selectedLabs(args = process.argv.slice(2)) {
+  return select('labs', args)
+}
+
+export function selectedTracks(args = process.argv.slice(2)) {
+  return select('tracks', args)
 }

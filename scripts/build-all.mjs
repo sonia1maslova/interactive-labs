@@ -1,7 +1,7 @@
 import { cpSync, existsSync, rmSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { root, selectedLabs } from './labs.mjs'
+import { root, selectedLabs, selectedTracks } from './labs.mjs'
 
 function build(dir) {
   const windows = process.platform === 'win32'
@@ -10,6 +10,7 @@ function build(dir) {
   if (result.status !== 0) throw Error('Build failed in ' + dir)
 }
 const selected = selectedLabs()
+const trackIds = selectedTracks()
 const portal = join(root, 'portal')
 build(portal)
 const built = []
@@ -20,9 +21,15 @@ for (const id of selected) {
   if (!existsSync(join(dir, 'dist', 'index.html'))) throw Error('Missing build entry for ' + id)
   built.push(id)
 }
+for (const id of trackIds) {
+  const dir = join(root, 'tracks', id)
+  build(dir)
+  if (!existsSync(join(dir, 'dist', 'index.html'))) throw Error('Missing track build entry for ' + id)
+}
 const out = resolve(root, 'dist')
 rmSync(out, { recursive: true, force: true })
 cpSync(join(portal, 'dist'), out, { recursive: true })
 for (const id of built) cpSync(join(root, 'labs', id, 'dist'), join(out, id), { recursive: true })
+for (const id of trackIds) cpSync(join(root, 'tracks', id, 'dist'), join(out, 'tracks', id), { recursive: true })
 writeFileSync(join(out, '.nojekyll'), '')
-console.log('Packaged portal and ' + built.join(', '))
+console.log('Packaged portal, labs [' + built.join(', ') + '] and tracks [' + trackIds.join(', ') + ']')

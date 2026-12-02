@@ -45,4 +45,32 @@ h2 {font:600 clamp(19px,1.64vw,27px)/1.4 var(--serif);margin:5px 0 7px}
 footer {margin:36px auto 0;padding:18px 0 32px;border-top:1px solid var(--border-subtle);font-size:13px;color:var(--ink-secondary)}
 @media(max-width:1000px) {.grid {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px) {.grid {grid-template-columns:1fr;gap:18px}.hero {min-height:145px}.hero>.surface {display:none}.hero p {font-size:14px}.identity {gap:5px}.identity img {width:24px}.identity strong {font-size:12px}.identity small {font-size:8px}nav {gap:8px;font-size:11px}.theme {width:27px;height:27px}.filters button,.filters select {font-size:12px;padding:5px 8px}.filters select {max-width:98px}.filters div {gap:3px}}
+.section-head {margin:30px 0 16px}
+.section-head small {font:11px ui-monospace,monospace;color:var(--accent-primary);letter-spacing:.14em}
+.section-head h2 {font-size:clamp(24px,2.2vw,32px);margin:3px 0}
+.section-head p,.track-summary {margin:0;color:var(--ink-secondary);font-size:14px}
+.track-featured {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+.track-featured .visual {width:100%;border:0}
+.track-details {min-width:0;padding:clamp(16px,2.1vw,32px)}
+.tracks-section .caption {padding:0;margin-bottom:12px}
+.tracks-section h3 {font:600 clamp(22px,2vw,32px)/1.35 var(--serif);margin:6px 0 10px}
+.tracks-section .tags {margin:12px 0 0}
+.chapter-jumps {display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chapter-jumps a {font-size:12px;padding:3px 9px;border:1px solid var(--border-subtle);border-radius:20px}
+.tracks-section .links {font-size:12px;color:var(--accent-primary)}
+.tracks-roadmap,.tracks-live.multi {display:grid;gap:14px}
+.tracks-roadmap {margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tracks-live.multi {grid-template-columns:repeat(2,minmax(0,1fr))}
+.tracks-live.multi .track-featured {display:flex;align-items:stretch}
+.track-upcoming {padding:16px 18px;border-top:1px solid var(--border-subtle)}
+.track-upcoming h3 {font-size:20px}
+.track-upcoming .track-summary {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.track-upcoming .links {margin-top:auto;justify-content:flex-start}
+.track-upcoming .tags {margin-bottom:12px}
+.track-upcoming .links span {color:var(--ink-secondary)}
+.labs-section {margin-top:34px;border-top:1px solid var(--ink-primary)}
+.labs-section .section-head {margin-bottom:0}
+@media(max-width:1100px) {.tracks-roadmap {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px) {.track-featured {grid-template-columns:minmax(0,1fr)}}
+@media(max-width:650px) {.tracks-roadmap,.tracks-live.multi {grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce) {article {transition:none}}

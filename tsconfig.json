@@ -1,0 +1,6 @@
+{
+  "extends": "./portal/tsconfig.json",
+  "compilerOptions": {
+    "types": ["./portal/node_modules/vite/client", "./portal/node_modules/@types/node"]
+  }
+}

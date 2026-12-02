@@ -3,7 +3,7 @@ import { createServer } from 'node:http'
 import { mkdirSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join, resolve, extname, sep } from 'node:path'
-import { root, selectedLabs } from './labs.mjs'
+import { root, selectedLabs, selectedTracks } from './labs.mjs'
 import { launchBrowser, waitForDrawing } from './browser.mjs'
 
 const dist = resolve(root, 'dist')
@@ -30,13 +30,16 @@ try {
   page.on('console', m=>{if (m.type()==='error') errors.push(m.text())})
   page.on('response', r=>{if (r.status()>=400) errors.push(r.status()+' '+r.url())})
   const fits = async () => assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Horizontal overflow')
-  const cards = page.locator('article')
+  const cards = page.locator('.grid article[data-lab]')
   await page.goto(home)
   for (const theme of ['light','dark']) {
     if (theme==='dark') await page.keyboard.press('t')
     await page.locator('html[data-theme="'+theme+'"]').waitFor()
     await page.evaluate(()=>document.fonts.ready)
-    await fits()
+    for (const viewport of [{width:390,height:844}, {width:1024,height:768}, desktop]) {
+      await page.setViewportSize(viewport)
+      await fits()
+    }
     await page.screenshot({path:join(qa,'portal-'+theme+'-1440.png')})
     if (theme === 'light') {
       await page.screenshot({path:join(qa,'portal-full-light-1440.png'),fullPage:true})
@@ -77,6 +80,32 @@ try {
     assert.equal(await back.count(),0)
     await page.goto(home)
     console.log('Verified navigation and canvas for '+id)
+  }
+  const featured = page.locator('[data-track="linear-algebra"]')
+  await featured.waitFor({state:'visible'})
+  assert.equal(await page.locator('.tracks-roadmap [data-track]').count(),3)
+  if (selectedTracks().includes('linear-algebra')) {
+    const url = home + 'tracks/linear-algebra/'
+    await featured.locator('.enter').click()
+    await page.waitForURL(url)
+    await waitForDrawing(page)
+    await fits()
+    const back = page.getByRole('link',{name:'← 返回总览',exact:true})
+    await back.waitFor()
+    await page.setViewportSize({width:390,height:844})
+    await fits()
+    await page.setViewportSize(desktop)
+    await page.goto(url + '#/03-regularization')
+    await waitForDrawing(page)
+    await page.getByRole('heading',{level:1,name:'给系数画一个预算圈',exact:true}).waitFor()
+    await back.click()
+    await page.waitForURL(home)
+    await page.getByRole('heading',{level:1,name:'交互实验室图集',exact:true}).waitFor()
+    await page.goto(url + '?embed=1')
+    await waitForDrawing(page)
+    assert.equal(await back.count(),0)
+    await page.goto(home)
+    console.log('Verified Track I overview, regularization chapter, return link and embed mode.')
   }
   assert.deepEqual(errors,[])
   console.log('Desktop, mobile, themes, filters and error checks passed.')
