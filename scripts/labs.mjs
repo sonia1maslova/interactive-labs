@@ -4,6 +4,8 @@ export const root = fileURLToPath(new URL('../', import.meta.url))
 export const queries = {
   mcmc: 'preset=canyon&theme=light',
   matrix: 'module=svd&theme=ivory',
+  'info-prior': 'module=entropy&preset=kl_asymmetry&theme=light',
+  'neural-signal': 'module=splice&preset=seam_ringing&theme=light',
   dependence: 'module=spatial&preset=smooth_null&theme=light',
 }
 

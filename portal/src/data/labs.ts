@@ -106,8 +106,23 @@ export const labs: Lab[] = [
       "Jeffreys 先验",
       "共轭更新"
     ],
-    "status": "upcoming",
-    "plate": "entropy"
+    "status": "live",
+    "href": "./info-prior/",
+    "preview": "./previews/info-prior.png",
+    "quickLinks": [
+      {
+        "label": "KL 非对称",
+        "href": "./info-prior/?module=entropy&preset=kl_asymmetry"
+      },
+      {
+        "label": "Jeffreys 不变性",
+        "href": "./info-prior/?module=jeffreys&preset=flat_trap"
+      },
+      {
+        "label": "共轭更新",
+        "href": "./info-prior/?module=conjugate&preset=prior_vs_data"
+      }
+    ]
   },
   {
     "number": "05",
@@ -121,7 +136,26 @@ export const labs: Lab[] = [
       "假 PAC / Granger",
       "1/f IRASA"
     ],
-    "status": "upcoming",
-    "plate": "signal"
+    "status": "live",
+    "href": "./neural-signal/",
+    "preview": "./previews/neural-signal.png",
+    "quickLinks": [
+      {
+        "label": "假 PAC",
+        "href": "./neural-signal/?module=pac&preset=asymmetry_trap"
+      },
+      {
+        "label": "拼接振铃",
+        "href": "./neural-signal/?module=splice&preset=seam_ringing"
+      },
+      {
+        "label": "假 Granger",
+        "href": "./neural-signal/?module=granger&preset=common_source_trap"
+      },
+      {
+        "label": "1/f IRASA",
+        "href": "./neural-signal/?module=aperiodic&preset=slope_tilt_trap"
+      }
+    ]
   }
 ]

@@ -1,8 +1,16 @@
 # 科研数学与方法直觉实验室 · Interactive Labs Atlas
 
-从一个研究问题进入实验室，改变参数并观察结果。图集收录贝叶斯 MCMC、矩阵几何以及非独立性与伪重复三个交互实验室。信息论与贝叶斯先验、神经信号处理两个实验室正在筹建。[打开图集 / Open the atlas](https://sonia1maslova.github.io/interactive-labs/)
+从一个研究问题进入实验室，改变参数并观察结果。图集收录五个交互实验室。[打开图集 / Open the atlas](https://sonia1maslova.github.io/interactive-labs/)
 
-Explore sampling, linear transformations and dependence through interactive experiments. Filter the catalogue by status or field, or follow a preset link directly into a lab. Press **T** to switch the portal theme.
+Explore sampling, linear transformations, dependence, information theory and neural signals through interactive experiments. Filter the catalogue by status or field, or follow a preset link directly into a lab. Press **T** to switch the portal theme.
+
+| 编号 | 实验室 |
+| --- | --- |
+| 01 | [贝叶斯 MCMC 采样器实验室](https://sonia1maslova.github.io/interactive-labs/mcmc/) |
+| 02 | [矩阵与线性代数几何实验室](https://sonia1maslova.github.io/interactive-labs/matrix/) |
+| 03 | [非独立性与伪重复实验室](https://sonia1maslova.github.io/interactive-labs/dependence/) |
+| 04 | [信息论与贝叶斯先验沙盘](https://sonia1maslova.github.io/interactive-labs/info-prior/) |
+| 05 | [神经信号处理与统计陷阱实验室](https://sonia1maslova.github.io/interactive-labs/neural-signal/) |
 
 ## 本地运行 / Local use
 
@@ -14,6 +22,8 @@ npm --prefix portal install --no-audit --no-fund
 npm --prefix labs/mcmc install --no-audit --no-fund
 npm --prefix labs/matrix install --no-audit --no-fund
 npm --prefix labs/dependence install --no-audit --no-fund
+npm --prefix labs/info-prior install --no-audit --no-fund
+npm --prefix labs/neural-signal install --no-audit --no-fund
 npm run test:all
 npm run build
 npm run verify:hub
@@ -36,4 +46,4 @@ python -m http.server 8000 --bind 127.0.0.1 --directory dist
 
 To build a subset, use `npm run build -- --labs=mcmc,matrix` or `npm run build -- --skip=dependence`. The same selection flags work for preview capture. A partial build keeps the full catalogue and packages only the selected labs.
 
-新增实验室时，在 `labs/` 下添加软件包，在门户注册表中填写入口与研究问题，并同步更新截图预设、测试和部署清单。Each lab has its own release directory, so exhibits can be split or merged as research questions evolve. GitHub Actions tests all three labs and deploys the static build on pushes to main or manual dispatch.
+新增实验室时，在 `labs/` 下添加软件包，在门户注册表中填写入口与研究问题，并同步更新截图预设、测试和部署清单。Each lab has its own release directory, so exhibits can be split or merged as research questions evolve. GitHub Actions tests all five labs and deploys the static build on pushes to main or manual dispatch.

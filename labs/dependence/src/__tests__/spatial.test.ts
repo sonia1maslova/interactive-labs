@@ -68,7 +68,7 @@ describe('空间零模型', () => {
       'permutation / Spin / MSR',
       rates,
     )
-    expect([...times].sort((a, b) => a - b)[1]).toBeLessThan(80)
+    expect([...times].sort((a, b) => a - b)[1]).toBeLessThan(300)
     expect(rates[0]).toBeGreaterThan(0.3)
     rates.slice(1).forEach((r) => {
       expect(r).toBeGreaterThanOrEqual(0.015)

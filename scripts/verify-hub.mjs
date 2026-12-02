@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
-import { existsSync, mkdirSync } from 'node:fs'
+import { mkdirSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { join, resolve, extname, sep } from 'node:path'
 import { root, selectedLabs } from './labs.mjs'
@@ -38,25 +38,29 @@ try {
     await page.evaluate(()=>document.fonts.ready)
     await fits()
     await page.screenshot({path:join(qa,'portal-'+theme+'-1440.png')})
+    if (theme === 'light') {
+      await page.screenshot({path:join(qa,'portal-full-light-1440.png'),fullPage:true})
+    }
   }
   await page.reload()
   await page.locator('html[data-theme="dark"]').waitFor()
   await page.getByRole('button',{name:'切换主题'}).click()
-  for (const [name,count] of [['已上线',3],['筹建中',2],['全部',5]]) {
-    await page.getByRole('button',{name:new RegExp(name)}).click()
-    assert.equal(await cards.count(),count)
+  assert.equal(await page.getByRole('button',{name:/筹建中/}).count(),0)
+  for (const name of ['已上线 (5)','全部 (5)']) {
+    await page.getByRole('button',{name,exact:true}).click()
+    assert.equal(await cards.count(),5)
   }
   const domain = page.getByLabel('按研究领域筛选')
   await domain.selectOption('线性代数')
   assert.equal(await cards.count(),1)
   assert.equal(await cards.first().getAttribute('data-lab'),'matrix')
   await domain.selectOption('')
+  assert.equal(await cards.count(),5)
   await page.setViewportSize({width:390,height:844})
   await fits()
   assert.equal(await page.locator('.grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),1)
   await page.setViewportSize(desktop)
   for (const id of selectedLabs()) {
-    if (!existsSync(join(dist,id,'index.html'))) continue
     await page.locator('[data-lab="'+id+'"] .enter').click()
     await page.waitForURL(home+id+'/')
     await waitForDrawing(page)

@@ -1,0 +1,42 @@
+:root {
+  --bg-page: #f7f4ee;
+  --bg-surface: #fcfbf8;
+  --bg-surface-subtle: #efece4;
+  --bg-canvas: #faf8f3;
+  --border-subtle: #e4dfd3;
+  --border-strong: #cfc8b8;
+  --ink-primary: #18222f;
+  --ink-secondary: #4c5866;
+  --ink-muted: #7c8691;
+  --accent-primary: #155e75;
+  --accent-primary-soft: rgba(21, 94, 117, 0.1);
+  --semantic-ok: #1f8a5b;
+  --semantic-warn: #c27803;
+  --semantic-danger: #d63b2f;
+  --semantic-danger-soft: rgba(214, 59, 47, 0.1);
+  --accent-amber: #c97a16;
+  --accent-indigo: #5b4b8a;
+  --serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'SimSun', Georgia, serif;
+  --sans: 'Noto Sans SC', 'Source Han Sans SC', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-page: #11161d;
+  --bg-surface: #181f29;
+  --bg-surface-subtle: #212a36;
+  --bg-canvas: #131922;
+  --border-subtle: #2a3544;
+  --border-strong: #3c4b60;
+  --ink-primary: #edf1f5;
+  --ink-secondary: #a6b3c2;
+  --ink-muted: #6e7d8f;
+  --accent-primary: #38bdf8;
+  --accent-primary-soft: rgba(56, 189, 248, 0.14);
+  --semantic-ok: #34d399;
+  --semantic-warn: #fbbf24;
+  --semantic-danger: #fb5a4e;
+  --semantic-danger-soft: rgba(251, 90, 78, 0.13);
+  --accent-amber: #f59e0b;
+  --accent-indigo: #a78bfa;
+}
