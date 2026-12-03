@@ -1,5 +1,5 @@
-import { MathFormula } from './MathFormula'
-export type Metric = [label: string, value: string]
+import { MathFormula } from './MathFormula';
+export type Metric = [label: string, value: string];
 export function TelemetryGrid({ items }: { items: Metric[] }) {
   return (
     <dl className="telemetry">
@@ -12,5 +12,5 @@ export function TelemetryGrid({ items }: { items: Metric[] }) {
         </div>
       ))}
     </dl>
-  )
+  );
 }

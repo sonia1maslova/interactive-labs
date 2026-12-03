@@ -1,12 +1,12 @@
-import { svd2 } from '../math/svd2'
-import { transpose2, det2 } from '../math/mat2'
-import { MathFormula } from '../components/MathFormula'
-import { fmt, matrixTex, significant } from './types'
-import { Editor, Presets, Readings, Section, Toggle, type PanelProps } from './PanelParts'
+import { MathFormula } from '../components/MathFormula';
+import { det2, transpose2 } from '../math/mat2';
+import { svd2 } from '../math/svd2';
+import { Editor, type PanelProps, Presets, Readings, Section, Toggle } from './PanelParts';
+import { fmt, matrixTex, significant } from './types';
 export function SvdPanel(props: PanelProps) {
-  const { s, set } = props,
-    d = svd2(s.A),
-    [a, b] = d.s
+  const { s, set } = props;
+  const d = svd2(s.A);
+  const [a, b] = d.s;
   return (
     <>
       <Editor {...props} />
@@ -53,5 +53,5 @@ export function SvdPanel(props: PanelProps) {
         }
       />
     </>
-  )
+  );
 }

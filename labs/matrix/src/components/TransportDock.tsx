@@ -1,22 +1,23 @@
-import { Icon } from './Icons'
-import { type Preset } from '../modules/presets'
+import { type Preset } from '../modules/presets';
+import { Icon } from './Icons';
+
 interface Props {
-  t: number
-  playing: boolean
-  speed: number
-  present: boolean
-  idle: boolean
-  hud: boolean
-  stops: string[]
-  presets: Preset[]
-  selected: string
-  play: () => void
-  reset: () => void
-  seek: (t: number) => void
-  changeSpeed: () => void
-  choose: (p: Preset) => void
-  exit: () => void
-  toggleHud: () => void
+  t: number;
+  playing: boolean;
+  speed: number;
+  present: boolean;
+  idle: boolean;
+  hud: boolean;
+  stops: string[];
+  presets: Preset[];
+  selected: string;
+  play: () => void;
+  reset: () => void;
+  seek: (t: number) => void;
+  changeSpeed: () => void;
+  choose: (p: Preset) => void;
+  exit: () => void;
+  toggleHud: () => void;
 }
 export function TransportDock(p: Props) {
   return (
@@ -91,5 +92,5 @@ export function TransportDock(p: Props) {
         </>
       )}
     </div>
-  )
+  );
 }

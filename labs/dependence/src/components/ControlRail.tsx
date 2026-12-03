@@ -1,23 +1,23 @@
-import { useId } from 'react'
-import type { LmmParams, SpatialParams, TemporalParams, ModuleId } from '../engine/types'
-import { presets, type PresetId } from '../engine/presets'
-export type Parameters = LmmParams | SpatialParams | TemporalParams
+import { useId } from 'react';
+import { type PresetId, presets } from '../engine/presets';
+import type { LmmParams, ModuleId, SpatialParams, TemporalParams } from '../engine/types';
+export type Parameters = LmmParams | SpatialParams | TemporalParams;
 export type ParamPatch = Partial<LmmParams> &
   Partial<Omit<SpatialParams, 'method'>> &
   Partial<Omit<TemporalParams, 'method'>> & {
-    method?: SpatialParams['method'] | TemporalParams['method']
-  }
+    method?: SpatialParams['method'] | TemporalParams['method'];
+  };
 interface Props {
-  module: ModuleId
-  preset: PresetId
-  params: Parameters
-  onPreset: (id: PresetId) => void
-  change: (v: ParamPatch) => void
-  count: number
-  setCount: (n: number) => void
-  seed: number
-  setSeed: (n: number) => void
-  resample: () => void
+  module: ModuleId;
+  preset: PresetId;
+  params: Parameters;
+  onPreset: (id: PresetId) => void;
+  change: (v: ParamPatch) => void;
+  count: number;
+  setCount: (n: number) => void;
+  seed: number;
+  setSeed: (n: number) => void;
+  resample: () => void;
 }
 export function Segmented<T extends string | number>({
   label,
@@ -25,10 +25,10 @@ export function Segmented<T extends string | number>({
   value,
   change,
 }: {
-  label: string
-  options: readonly (readonly [T, string])[]
-  value: T
-  change: (v: T) => void
+  label: string;
+  options: readonly (readonly [T, string])[];
+  value: T;
+  change: (v: T) => void;
 }) {
   return (
     <div className="segmented" aria-label={label}>
@@ -38,7 +38,7 @@ export function Segmented<T extends string | number>({
         </button>
       ))}
     </div>
-  )
+  );
 }
 function Slider({
   label,
@@ -49,15 +49,15 @@ function Slider({
   step,
   change,
 }: {
-  label: string
-  symbol: string
-  value: number
-  min: number
-  max: number
-  step: number
-  change: (n: number) => void
+  label: string;
+  symbol: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  change: (n: number) => void;
 }) {
-  const id = useId()
+  const id = useId();
   return (
     <label className="slider" htmlFor={id}>
       <span>
@@ -72,12 +72,14 @@ function Slider({
         step={step}
         value={value}
         onChange={(e) => change(+e.target.value)}
-        style={{
-          '--range-fill': `${((value - min) / (max - min)) * 100}%`,
-        } as React.CSSProperties}
+        style={
+          {
+            '--range-fill': `${((value - min) / (max - min)) * 100}%`,
+          } as React.CSSProperties
+        }
       />
     </label>
-  )
+  );
 }
 export function ControlRail({
   module,
@@ -91,9 +93,9 @@ export function ControlRail({
   setSeed,
   resample,
 }: Props) {
-  const l = params as LmmParams,
-    s = params as SpatialParams,
-    t = params as TemporalParams
+  const l = params as LmmParams;
+  const s = params as SpatialParams;
+  const t = params as TemporalParams;
   return (
     <aside className="rail">
       <section className="rail-section">
@@ -296,5 +298,5 @@ export function ControlRail({
         </div>
       </section>
     </aside>
-  )
+  );
 }

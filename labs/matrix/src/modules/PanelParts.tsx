@@ -1,22 +1,22 @@
-import { type ReactNode } from 'react'
-import { type Preset, presets } from './presets'
-import { type Scene, type SetScene, fmt } from './types'
-import { MatrixEditor } from '../components/MatrixEditor'
-import { TelemetryGrid, type Metric } from '../components/TelemetryGrid'
+import { type ReactNode } from 'react';
+import { MatrixEditor } from '../components/MatrixEditor';
+import { type Metric, TelemetryGrid } from '../components/TelemetryGrid';
+import { type Preset, presets } from './presets';
+import { fmt, type Scene, type SetScene } from './types';
 export interface PanelProps {
-  s: Scene
-  set: SetScene
-  choose: (p: Preset) => void
-  replay: () => void
+  s: Scene;
+  set: SetScene;
+  choose: (p: Preset) => void;
+  replay: () => void;
 }
 export function Section({
   title,
   aside,
   children,
 }: {
-  title: string
-  aside?: string
-  children: ReactNode
+  title: string;
+  aside?: string;
+  children: ReactNode;
 }) {
   return (
     <section className="panel-section">
@@ -26,7 +26,7 @@ export function Section({
       </div>
       {children}
     </section>
-  )
+  );
 }
 export function Editor({
   s,
@@ -34,13 +34,13 @@ export function Editor({
   labels,
   symbol,
 }: {
-  s: Scene
-  set: SetScene
-  labels?: string[]
-  symbol?: string
+  s: Scene;
+  set: SetScene;
+  labels?: string[];
+  symbol?: string;
 }) {
-  const three = s.module === 'pca3d' && s.sub === '3d',
-    value = three ? s.B : s.A
+  const three = s.module === 'pca3d' && s.sub === '3d';
+  const value = three ? s.B : s.A;
   return (
     <Section title={labels ? '向量坐标' : '变换矩阵'} aside={three ? '3 × 3' : '2 × 2'}>
       <MatrixEditor
@@ -53,13 +53,13 @@ export function Editor({
         }
       />
     </Section>
-  )
+  );
 }
 function Glyph({ p }: { p: Preset }) {
-  const a = p.patch.A
+  const a = p.patch.A;
   if (a) {
     const end = (x: number, y: number) =>
-      [9 + 5 * (a[0] * x + a[1] * y), 16 - 5 * (a[2] * x + a[3] * y)].join(',')
+      [9 + 5 * (a[0] * x + a[1] * y), 16 - 5 * (a[2] * x + a[3] * y)].join(',');
     return (
       <svg viewBox="0 0 29 23" aria-hidden="true">
         <path
@@ -77,9 +77,9 @@ function Glyph({ p }: { p: Preset }) {
         />
         <circle cx="9" cy="16" r="1.3" fill="currentColor" />
       </svg>
-    )
+    );
   }
-  if (p.patch.B)
+  if (p.patch.B) {
     return (
       <svg viewBox="0 0 29 23" aria-hidden="true">
         <path
@@ -95,8 +95,9 @@ function Glyph({ p }: { p: Preset }) {
           strokeWidth="1.2"
         />
       </svg>
-    )
-  if (p.patch.cloud)
+    );
+  }
+  if (p.patch.cloud) {
     return (
       <svg viewBox="0 0 29 23" aria-hidden="true">
         <ellipse
@@ -109,14 +110,15 @@ function Glyph({ p }: { p: Preset }) {
           fill="none"
         />
       </svg>
-    )
+    );
+  }
   return (
     <svg viewBox="0 0 29 23" aria-hidden="true">
       {p.patch.points?.map(([x, y], i) => (
         <circle key={i} cx={14 + x * 4} cy={12 - y * 4} r="1.55" fill="currentColor" />
       ))}
     </svg>
-  )
+  );
 }
 export function Presets({ s, choose }: Pick<PanelProps, 's' | 'choose'>) {
   return (
@@ -130,16 +132,16 @@ export function Presets({ s, choose }: Pick<PanelProps, 's' | 'choose'>) {
         ))}
       </div>
     </Section>
-  )
+  );
 }
 export function Toggle({
   checked,
   onChange,
   children,
 }: {
-  checked: boolean
-  onChange: (v: boolean) => void
-  children: ReactNode
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  children: ReactNode;
 }) {
   return (
     <label className="toggle">
@@ -147,7 +149,7 @@ export function Toggle({
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <i aria-hidden="true" />
     </label>
-  )
+  );
 }
 export function Slider({
   name,
@@ -158,13 +160,13 @@ export function Slider({
   change,
   unit = '',
 }: {
-  name: string
-  value: number
-  min: number
-  max: number
-  step?: number
-  change: (v: number) => void
-  unit?: string
+  name: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  change: (v: number) => void;
+  unit?: string;
 }) {
   return (
     <label className="slider">
@@ -185,16 +187,16 @@ export function Slider({
         onChange={(e) => change(+e.target.value)}
       />
     </label>
-  )
+  );
 }
 export function Segments<T extends string>({
   value,
   items,
   change,
 }: {
-  value: T
-  items: [T, string][]
-  change: (v: T) => void
+  value: T;
+  items: [T, string][];
+  change: (v: T) => void;
 }) {
   return (
     <div className="segments">
@@ -204,7 +206,7 @@ export function Segments<T extends string>({
         </button>
       ))}
     </div>
-  )
+  );
 }
 export function Readings({ items, note }: { items: Metric[]; note: string }) {
   return (
@@ -217,5 +219,5 @@ export function Readings({ items, note }: { items: Metric[]; note: string }) {
         <p>{note}</p>
       </section>
     </>
-  )
+  );
 }

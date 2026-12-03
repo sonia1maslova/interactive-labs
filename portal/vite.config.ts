@@ -1,9 +1,11 @@
-import { existsSync, readdirSync } from 'node:fs'
-import { defineConfig } from 'vite'
+import { existsSync, readdirSync } from 'node:fs';
+import { defineConfig } from 'vite';
 
-const previews = new URL('./public/previews/', import.meta.url)
+const previewDirectory = new URL('./public/previews/', import.meta.url);
+const previewFiles = existsSync(previewDirectory) ? readdirSync(previewDirectory) : [];
+
 export default defineConfig({
   base: './',
   esbuild: { jsx: 'automatic' },
-  define: { __PREVIEW_FILES__: JSON.stringify(existsSync(previews) ? readdirSync(previews) : []) },
-})
+  define: { __PREVIEW_FILES__: JSON.stringify(previewFiles) },
+});

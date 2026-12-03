@@ -1,16 +1,16 @@
-import { targetNames } from '../engine/targets'
-import type { Config, SamplerId, TargetId } from '../engine/types'
-export type Change = (patch: Partial<Config>) => void
+import { targetNames } from '../engine/targets';
+import type { Config, SamplerId, TargetId } from '../engine/types';
+export type Change = (patch: Partial<Config>) => void;
 export function Segment<T extends string | number>({
   items,
   value,
   onChange,
   label,
 }: {
-  items: readonly (readonly [T, string])[]
-  value: T
-  onChange: (v: T) => void
-  label: string
+  items: readonly (readonly [T, string])[];
+  value: T;
+  onChange: (v: T) => void;
+  label: string;
 }) {
   return (
     <div className="segments" role="group" aria-label={label}>
@@ -20,7 +20,7 @@ export function Segment<T extends string | number>({
         </button>
       ))}
     </div>
-  )
+  );
 }
 function Range({
   label,
@@ -30,12 +30,12 @@ function Range({
   step,
   onChange,
 }: {
-  label: string
-  value: number
-  min: number
-  max: number
-  step: number
-  onChange: (v: number) => void
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step: number;
+  onChange: (v: number) => void;
 }) {
   return (
     <label className="range">
@@ -55,7 +55,7 @@ function Range({
         }}
       />
     </label>
-  )
+  );
 }
 export function Switch({ label, on, change }: { label: string; on: boolean; change: () => void }) {
   return (
@@ -64,7 +64,7 @@ export function Switch({ label, on, change }: { label: string; on: boolean; chan
       <span className="track" aria-hidden="true" />
       {label}
     </label>
-  )
+  );
 }
 function Profile({ id }: { id: TargetId }) {
   return (
@@ -102,14 +102,14 @@ function Profile({ id }: { id: TargetId }) {
         </g>
       )}
     </svg>
-  )
+  );
 }
 const samplerNames: Record<SamplerId, string> = {
   rwmh: '随机游走',
   gibbs: '条件采样',
   hmc: '哈密顿',
   nuts: '无掉头',
-}
+};
 export function ControlRail({
   c,
   change,
@@ -118,14 +118,14 @@ export function ControlRail({
   toggleWarm,
   toggleTrails,
 }: {
-  c: Config
-  change: Change
-  warm: boolean
-  trails: boolean
-  toggleWarm: () => void
-  toggleTrails: () => void
+  c: Config;
+  change: Change;
+  warm: boolean;
+  trails: boolean;
+  toggleWarm: () => void;
+  toggleTrails: () => void;
 }) {
-  const grad = c.sampler === 'nuts' || c.sampler === 'hmc'
+  const grad = c.sampler === 'nuts' || c.sampler === 'hmc';
   return (
     <aside className="rail">
       <section>
@@ -306,12 +306,17 @@ export function ControlRail({
                 max={max}
                 defaultValue={c[key]}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') e.currentTarget.blur()
+                  if (e.key === 'Enter') {
+                    e.currentTarget.blur();
+                  }
                 }}
                 onBlur={(e) => {
-                  const n = e.currentTarget.valueAsNumber
-                  if (Number.isInteger(n) && n >= min && n <= max && n !== c[key]) change({ [key]: n })
-                  else e.currentTarget.value = String(c[key])
+                  const n = e.currentTarget.valueAsNumber;
+                  if (Number.isInteger(n) && n >= min && n <= max && n !== c[key]) {
+                    change({ [key]: n });
+                  } else {
+                    e.currentTarget.value = String(c[key]);
+                  }
                 }}
               />
             </label>
@@ -323,5 +328,5 @@ export function ControlRail({
         </div>
       </section>
     </aside>
-  )
+  );
 }

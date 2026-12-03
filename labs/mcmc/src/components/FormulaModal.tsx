@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from 'react'
-import { MathFormula } from './MathFormula'
-const R = String.raw
+import { useLayoutEffect, useRef } from 'react';
+import { MathFormula } from './MathFormula';
+
+const R = String.raw;
 const sections = [
   {
     name: '目标密度与梯度',
@@ -76,14 +77,14 @@ const sections = [
       ],
     ],
   },
-]
+];
 export function FormulaModal({ close }: { close: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
+  const ref = useRef<HTMLDialogElement>(null);
   useLayoutEffect(() => {
-    const d = ref.current!
-    d.showModal()
-    return () => d.close()
-  }, [])
+    const d = ref.current!;
+    d.showModal();
+    return () => d.close();
+  }, []);
   return (
     <dialog
       className="reference"
@@ -91,7 +92,9 @@ export function FormulaModal({ close }: { close: () => void }) {
       aria-labelledby="formula-title"
       onCancel={close}
       onClick={(e) => {
-        if (e.target === ref.current) close()
+        if (e.target === ref.current) {
+          close();
+        }
       }}
     >
       <header>
@@ -116,9 +119,10 @@ export function FormulaModal({ close }: { close: () => void }) {
           </section>
         ))}
         <footer>
-          方法来源 · Neal（2003），Hoffman 与 Gelman（2014），Betancourt（2017），Vehtari 等（2021）。
+          方法来源 · Neal（2003），Hoffman 与 Gelman（2014），Betancourt（2017），Vehtari
+          等（2021）。
         </footer>
       </article>
     </dialog>
-  )
+  );
 }

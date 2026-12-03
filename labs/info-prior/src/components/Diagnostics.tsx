@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react'
-import type { klExperiment, mutualInfo, Channel } from '../engine/entropy'
-import type { jeffreysExperiment } from '../engine/jeffreys'
-import { scale, type Unit } from '../engine/quadrature'
-import type { Race } from '../engine/conjugate'
-import { MathFormula } from './MathFormula'
-export const fixed = (n: number, d = 3) => (Math.abs(n) < 0.5 * 10 ** -d ? 0 : n).toFixed(d)
-const signed = (n: number) => (n > 0 ? '+' : '') + fixed(n, 2)
-type Metric = [string, string, string?]
+import type { ReactNode } from 'react';
+import type { Race } from '../engine/conjugate';
+import type { Channel, klExperiment, mutualInfo } from '../engine/entropy';
+import type { jeffreysExperiment } from '../engine/jeffreys';
+import { scale, type Unit } from '../engine/quadrature';
+import { MathFormula } from './MathFormula';
+export const fixed = (n: number, d = 3) => (Math.abs(n) < 0.5 * 10 ** -d ? 0 : n).toFixed(d);
+const signed = (n: number) => (n > 0 ? '+' : '') + fixed(n, 2);
+type Metric = [string, string, string?];
 function Kpis({ rows }: { rows: Metric[] }) {
   return (
     <dl className="kpis">
@@ -17,7 +17,7 @@ function Kpis({ rows }: { rows: Metric[] }) {
         </div>
       ))}
     </dl>
-  )
+  );
 }
 function Panel({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
   return (
@@ -28,7 +28,7 @@ function Panel({ title, note, children }: { title: string; note?: string; childr
       </header>
       {children}
     </section>
-  )
+  );
 }
 export function Intuition({
   title,
@@ -37,11 +37,11 @@ export function Intuition({
   cta,
   click,
 }: {
-  title: string
-  tex: string
-  children: ReactNode
-  cta: string
-  click: () => void
+  title: string;
+  tex: string;
+  children: ReactNode;
+  cta: string;
+  click: () => void;
 }) {
   return (
     <section className="intuition">
@@ -53,9 +53,19 @@ export function Intuition({
         {cta}
       </button>
     </section>
-  )
+  );
 }
-function Bar({ label, value, max, color }: { label: string; value: number; max: number; color: string }) {
+function Bar({
+  label,
+  value,
+  max,
+  color,
+}: {
+  label: string;
+  value: number;
+  max: number;
+  color: string;
+}) {
   return (
     <div className="bar-row">
       <span>{label}</span>
@@ -64,7 +74,7 @@ function Bar({ label, value, max, color }: { label: string; value: number; max: 
       </div>
       <output>{fixed(value)}</output>
     </div>
-  )
+  );
 }
 export function KLDiagnostics({
   k,
@@ -72,12 +82,12 @@ export function KLDiagnostics({
   reverse,
   flip,
 }: {
-  k: ReturnType<typeof klExperiment>
-  unit: Unit
-  reverse: boolean
-  flip: () => void
+  k: ReturnType<typeof klExperiment>;
+  unit: Unit;
+  reverse: boolean;
+  flip: () => void;
 }) {
-  const max = Math.max(k.forward, k.reverse)
+  const max = Math.max(k.forward, k.reverse);
   return (
     <>
       <Kpis
@@ -127,11 +137,16 @@ export function KLDiagnostics({
           : '正向 KL 按 P 加权。漏掉任何一个峰，那个峰上的样本都会付出很高的信息代价，因此最优高斯同时覆盖双峰。'}
       </Intuition>
     </>
-  )
+  );
 }
 function InfoDiagram({ v }: { v: ReturnType<typeof mutualInfo> }) {
   return (
-    <svg className="venn" viewBox="0 0 300 118" role="img" aria-label="固定几何信息图，圆面积只作示意">
+    <svg
+      className="venn"
+      viewBox="0 0 300 118"
+      role="img"
+      aria-label="固定几何信息图，圆面积只作示意"
+    >
       <defs>
         <clipPath id="left-circle">
           <circle cx="121" cy="65" r="49" />
@@ -157,13 +172,13 @@ function InfoDiagram({ v }: { v: ReturnType<typeof mutualInfo> }) {
         </g>
       ))}
     </svg>
-  )
+  );
 }
 function SignedBars({ v }: { v: ReturnType<typeof mutualInfo> }) {
-  const vals = [v.hy, v.hyx, v.mi],
-    lo = Math.min(0, ...vals),
-    hi = Math.max(...vals),
-    zero = (-lo / (hi - lo)) * 100
+  const vals = [v.hy, v.hyx, v.mi];
+  const lo = Math.min(0, ...vals);
+  const hi = Math.max(...vals);
+  const zero = (-lo / (hi - lo)) * 100;
   return (
     <div className="signed-bars">
       {['h(Y)', 'h(Y|X)', 'I(X;Y)'].map((name, i) => (
@@ -184,7 +199,7 @@ function SignedBars({ v }: { v: ReturnType<typeof mutualInfo> }) {
       ))}
       <span className="signed-axis">竖线为零点 · h(Y) = h(Y|X) + I(X;Y)</span>
     </div>
-  )
+  );
 }
 export function MIDiagnostics({
   v,
@@ -192,12 +207,12 @@ export function MIDiagnostics({
   regime,
   flip,
 }: {
-  v: ReturnType<typeof mutualInfo>
-  unit: Unit
-  regime: Channel
-  flip: () => void
+  v: ReturnType<typeof mutualInfo>;
+  unit: Unit;
+  regime: Channel;
+  flip: () => void;
 }) {
-  const linear = regime === 'linear'
+  const linear = regime === 'linear';
   return (
     <>
       <Kpis
@@ -226,18 +241,18 @@ export function MIDiagnostics({
           : '正负输入的平方相同，两侧的线性趋势互相抵消。知道 X 仍能确定 Y 的中心位置，因此互信息为正。'}
       </Intuition>
     </>
-  )
+  );
 }
 export function JeffDiagnostics({
   r,
   unit,
   flip,
 }: {
-  r: ReturnType<typeof jeffreysExperiment>
-  unit: Unit
-  flip: () => void
+  r: ReturnType<typeof jeffreysExperiment>;
+  unit: Unit;
+  flip: () => void;
 }) {
-  const ok = r.maxAbsDiff < 1e-7
+  const ok = r.maxAbsDiff < 1e-7;
   return (
     <>
       <Kpis
@@ -273,21 +288,24 @@ export function JeffDiagnostics({
         cta={r.rule === 'flat' ? '切换 Jeffreys 先验消除矛盾 →' : '切换扁平先验比较差异 →'}
         click={flip}
       >
-        Fisher 信息衡量模型对参数变化有多敏感。Jeffreys 先验在每一段相等的统计距离上分配相等的概率质量。
+        Fisher 信息衡量模型对参数变化有多敏感。Jeffreys
+        先验在每一段相等的统计距离上分配相等的概率质量。
       </Intuition>
     </>
-  )
+  );
 }
 export function RaceDiagnostics({ r, unit, action }: { r: Race; unit: Unit; action: () => void }) {
-  const k = scale(unit),
-    f = r.config.family,
-    tag = f === 'beta' ? 'Jeffreys 参考' : '弱信息参考'
-  const history = r.history.slice(-60),
-    max = history.reduce((a, b) => Math.max(a, b.strong, b.ref), 1e-8)
+  const k = scale(unit);
+  const f = r.config.family;
+  const tag = f === 'beta' ? 'Jeffreys 参考' : '弱信息参考';
+  const history = r.history.slice(-60);
+  const max = history.reduce((a, b) => Math.max(a, b.strong, b.ref), 1e-8);
   const points = (key: 'strong' | 'ref') =>
     history
-      .map((v, i) => [3 + (i / Math.max(1, history.length - 1)) * 284, 40 - (36 * v[key]) / max].join(','))
-      .join(' ')
+      .map((v, i) =>
+        [3 + (i / Math.max(1, history.length - 1)) * 284, 40 - (36 * v[key]) / max].join(','),
+      )
+      .join(' ');
   return (
     <>
       <Kpis
@@ -350,5 +368,5 @@ export function RaceDiagnostics({ r, unit, action }: { r: Race; unit: Unit; acti
           : '两条轨迹使用完全相同的观测。随着样本增多，数据在后验中的权重增加，两条后验的均值逐渐接近。'}
       </Intuition>
     </>
-  )
+  );
 }

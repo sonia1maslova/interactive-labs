@@ -2,13 +2,13 @@
   box-sizing: border-box;
 }
 :root {
-  --serif: 'Noto Serif SC', 'Source Han Serif SC', 'STSong', Georgia, serif;
-  --sans: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', 'Segoe UI', system-ui, sans-serif;
-  --mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+  --sans: "Inter", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", "Consolas", monospace;
   --blur: 12px;
   color-scheme: light;
 }
-[data-theme='obsidian'] {
+[data-theme="obsidian"] {
   --blur: 14px;
   color-scheme: dark;
 }
@@ -16,7 +16,7 @@ body {
   margin: 0;
   color: var(--ink-primary);
   background: var(--bg-canvas);
-  font: 14px/1.5 var(--sans);
+  font: 14px / 1.5 var(--sans);
   font-variant-numeric: tabular-nums;
 }
 button,
@@ -45,6 +45,7 @@ button:hover {
 }
 .lab {
   height: 100vh;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: Retain the vh fallback for older browsers. */
   height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -78,7 +79,7 @@ header {
 .brand small {
   display: block;
   color: var(--ink-muted);
-  font: 10px/1.3 var(--sans);
+  font: 10px / 1.3 var(--sans);
   letter-spacing: 0.16em;
 }
 nav {
@@ -107,7 +108,7 @@ nav button[aria-current] span {
   color: var(--math-i-hat);
 }
 nav button[aria-current]::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   height: 2px;
@@ -181,11 +182,11 @@ p {
   margin: 0;
 }
 h1 {
-  font: 600 22px/1.35 var(--serif);
+  font: 600 22px / 1.35 var(--serif);
   letter-spacing: 0.025em;
 }
 h2 {
-  font: 600 15px/1.4 var(--serif);
+  font: 600 15px / 1.4 var(--serif);
   letter-spacing: 0.035em;
 }
 .panel-section {
@@ -236,7 +237,7 @@ h2 {
 }
 .brackets::before,
 .brackets::after {
-  content: '';
+  content: "";
   width: 6px;
   position: absolute;
   top: 0;
@@ -259,7 +260,7 @@ h2 {
   height: 27px;
   border: 0;
   text-align: center;
-  font: 15px/1 var(--mono);
+  font: 15px / 1 var(--mono);
   background: var(--bg-control);
   border-radius: 1px;
   padding: 1px 2px;
@@ -305,12 +306,12 @@ h2 {
   color: var(--ink-muted);
   flex-shrink: 0;
 }
-.presets button[aria-pressed='true'] {
+.presets button[aria-pressed="true"] {
   color: var(--math-i-hat);
   border-color: var(--math-i-hat);
   background: var(--math-area-pos);
 }
-.presets button[aria-pressed='true'] svg {
+.presets button[aria-pressed="true"] svg {
   color: var(--math-i-hat);
 }
 .toggle {
@@ -341,7 +342,7 @@ h2 {
   pointer-events: none;
 }
 .toggle i::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 2px;
   left: 2px;
@@ -441,7 +442,7 @@ h2 {
   margin: 5px 0 3px;
 }
 .hud-detail {
-  font: 11px/1.5 var(--sans);
+  font: 11px / 1.5 var(--sans);
   color: var(--ink-secondary);
   font-variant-numeric: tabular-nums;
 }
@@ -496,7 +497,7 @@ h2 {
   flex-direction: column;
   gap: 1px;
 }
-input[type='range'] {
+input[type="range"] {
   accent-color: var(--math-i-hat);
   cursor: pointer;
   height: 14px;
@@ -543,7 +544,7 @@ input[type='range'] {
   align-items: center;
 }
 .stops button {
-  font: 10px/1.1 var(--mono);
+  font: 10px / 1.1 var(--mono);
   color: var(--ink-muted);
 }
 .time-value,
@@ -577,7 +578,7 @@ input[type='range'] {
   position: relative;
 }
 .preset-dots button::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 9px;
   left: 4px;
@@ -649,7 +650,7 @@ kbd {
   color: var(--ink-secondary);
   font-size: 12px;
 }
-.segments button[aria-pressed='true'] {
+.segments button[aria-pressed="true"] {
   background: var(--bg-canvas);
   color: var(--math-i-hat);
   font-weight: 600;
@@ -904,11 +905,14 @@ kbd {
   border: 1px solid var(--border-subtle);
   border-radius: 99px;
   color: var(--ink-secondary);
-  font: 12px/1.4 system-ui, sans-serif;
+  font:
+    12px / 1.4 system-ui,
+    sans-serif;
   text-decoration: none;
   white-space: nowrap;
 }
-.brand .hub-back:hover, .brand .hub-back:focus-visible {
+.brand .hub-back:hover,
+.brand .hub-back:focus-visible {
   color: var(--math-vector-b);
   background: var(--bg-control-hover);
   border-color: currentColor;

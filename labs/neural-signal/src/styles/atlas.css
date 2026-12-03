@@ -78,13 +78,13 @@ button:active {
 }
 .brand strong {
   display: block;
-  font: 600 16px/1.25 var(--serif);
+  font: 600 16px / 1.25 var(--serif);
   white-space: nowrap;
 }
 .brand small {
   display: block;
   font:
-    11px/1.2 Georgia,
+    11px / 1.2 Georgia,
     serif;
   letter-spacing: 0.065em;
   color: var(--ink-secondary);
@@ -123,7 +123,7 @@ button:active {
   font-weight: 650;
 }
 .masthead nav button[aria-current]:after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: 0;
   left: 8px;
@@ -143,7 +143,7 @@ button:active {
 }
 .tools button:last-child {
   font:
-    20px/1 Georgia,
+    20px / 1 Georgia,
     serif;
   width: 32px;
 }
@@ -276,7 +276,7 @@ output,
   font-size: 12px;
   font-weight: 600;
 }
-input[type='range'] {
+input[type="range"] {
   width: 100%;
   height: 16px;
   margin: 4px 0 0;
@@ -286,7 +286,7 @@ input[type='range'] {
   cursor: pointer;
   background: transparent;
 }
-input[type='range']::-webkit-slider-runnable-track {
+input[type="range"]::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 2px;
   background: linear-gradient(
@@ -295,7 +295,7 @@ input[type='range']::-webkit-slider-runnable-track {
     var(--border-strong) var(--fill) 100%
   );
 }
-input[type='range']::-webkit-slider-thumb {
+input[type="range"]::-webkit-slider-thumb {
   appearance: none;
   -webkit-appearance: none;
   background: var(--accent-primary);
@@ -306,15 +306,15 @@ input[type='range']::-webkit-slider-thumb {
   border-radius: 100%;
   box-shadow: 0 0 0 1px var(--accent-primary);
 }
-input[type='range']::-moz-range-track {
+input[type="range"]::-moz-range-track {
   height: 4px;
   background: var(--border-strong);
 }
-input[type='range']::-moz-range-progress {
+input[type="range"]::-moz-range-progress {
   height: 4px;
   background: var(--accent-primary);
 }
-input[type='range']::-moz-range-thumb {
+input[type="range"]::-moz-range-thumb {
   width: 10px;
   height: 10px;
   background: var(--accent-primary);
@@ -357,8 +357,8 @@ input[type='range']::-moz-range-thumb {
 .modal-tabs button {
   font-size: 12px;
 }
-.mode-picker button[aria-pressed='true'],
-.modal-tabs button[aria-pressed='true'] {
+.mode-picker button[aria-pressed="true"],
+.modal-tabs button[aria-pressed="true"] {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
   background: var(--accent-primary-soft);
@@ -376,7 +376,7 @@ input[type='range']::-moz-range-thumb {
 }
 .module-caption {
   gap: 8px;
-  font: 11px/1.2 var(--mono);
+  font: 11px / 1.2 var(--mono);
   color: var(--accent-primary);
   letter-spacing: 0.025em;
 }
@@ -715,20 +715,20 @@ dialog::backdrop {
     min-height: 660px;
   }
   .diagnostics {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px 20px;
   }
   .diag-head {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
   }
   .metrics,
   .evidence {
     margin: 0;
   }
   .intuition {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     margin: 0;
   }
   .masthead {

@@ -1,8 +1,8 @@
-import { svd2 } from '../math/svd2'
-import { type Mat2 } from '../math/mat2'
-import { fmt } from '../modules/types'
+import { type Mat2 } from '../math/mat2';
+import { svd2 } from '../math/svd2';
+import { fmt } from '../modules/types';
 export function Spectrum({ A }: { A: Mat2 }) {
-  const [a, b] = svd2(A).s
+  const [a, b] = svd2(A).s;
   return (
     <aside className="spectrum">
       <h3>奇异值谱</h3>
@@ -25,5 +25,5 @@ export function Spectrum({ A }: { A: Mat2 }) {
         {a ? fmt(b ? a / b : Infinity, 1) : '—'}
       </small>
     </aside>
-  )
+  );
 }

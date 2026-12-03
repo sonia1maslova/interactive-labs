@@ -1,25 +1,25 @@
-import { det3, rank3 } from '../math/mat3'
-import { mul2, transpose2 } from '../math/mat2'
-import { whitening, principal } from '../math/pcaWhitening'
-import { cloudData } from './cloud'
-import { Icon } from '../components/Icons'
-import { MathFormula } from '../components/MathFormula'
-import { fmt, matrixTex, type CloudParams } from './types'
+import { Icon } from '../components/Icons';
+import { MathFormula } from '../components/MathFormula';
+import { mul2, transpose2 } from '../math/mat2';
+import { det3, rank3 } from '../math/mat3';
+import { principal, whitening } from '../math/pcaWhitening';
+import { cloudData } from './cloud';
 import {
   Editor,
+  type PanelProps,
   Presets,
   Readings,
   Section,
   Segments,
   Slider,
   Toggle,
-  type PanelProps,
-} from './PanelParts'
+} from './PanelParts';
+import { type CloudParams, fmt, matrixTex } from './types';
 export function Pca3dPanel(props: PanelProps) {
-  const { s, set } = props
+  const { s, set } = props;
   if (s.sub === '3d') {
-    const d = det3(s.B),
-      r = rank3(s.B)
+    const d = det3(s.B);
+    const r = rank3(s.B);
     return (
       <>
         <Editor {...props} />
@@ -44,17 +44,17 @@ export function Pca3dPanel(props: PanelProps) {
           }
         />
       </>
-    )
+    );
   }
-  const data = cloudData(s.cloud),
-    W = whitening(data.cov, s.white, s.t),
-    C = mul2(W, mul2(data.cov, transpose2(W))),
-    [a, b] = principal(C).values
+  const data = cloudData(s.cloud);
+  const W = whitening(data.cov, s.white, s.t);
+  const C = mul2(W, mul2(data.cov, transpose2(W)));
+  const [a, b] = principal(C).values;
   const change = (j: number, x: number) => {
-    const v = [...s.cloud] as CloudParams
-    v[j] = x
-    set({ cloud: v, preset: '' })
-  }
+    const v = [...s.cloud] as CloudParams;
+    v[j] = x;
+    set({ cloud: v, preset: '' });
+  };
   return (
     <div className="pca-controls">
       <Section title="点云参数" aside="150 个样本">
@@ -128,5 +128,5 @@ export function Pca3dPanel(props: PanelProps) {
         }
       />
     </div>
-  )
+  );
 }

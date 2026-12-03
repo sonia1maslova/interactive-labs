@@ -1,54 +1,64 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react';
+import { Group, Slider, Toggle } from '../components/Controls';
+import { KLDiagnostics, MIDiagnostics } from '../components/Diagnostics';
+import { LabLayout, Playback, useSession } from '../components/LabLayout';
+import { Stage } from '../components/Stage';
 import {
+  type Channel,
+  type Fit,
+  klExperiment,
   mixture,
   momentMatching,
-  reverseFit,
-  klExperiment,
   mutualInfo,
+  reverseFit,
   scatter,
-  type Fit,
-  type Channel,
-} from '../engine/entropy'
-import { LabLayout, useSession, Playback } from '../components/LabLayout'
-import { Group, Slider, Toggle } from '../components/Controls'
-import { KLDiagnostics, MIDiagnostics } from '../components/Diagnostics'
-import { Stage } from '../components/Stage'
-const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x))
+} from '../engine/entropy';
+
+const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
 export function KL() {
-  const sess = useSession(),
-    [weight, setWeight] = useState(0.5),
-    [manualFit, setManualFit] = useState<Fit>(() => momentMatching()),
-    [mode, setMode] = useState<'forward' | 'reverse' | 'manual'>('forward')
-  const p = useMemo(() => ({ ...mixture, w: weight }), [weight]),
-    forward = useMemo(() => momentMatching(p), [p]),
-    reverse = useMemo(() => reverseFit(p), [p])
-  const q = mode === 'forward' ? forward : mode === 'reverse' ? reverse : manualFit
-  const k = useMemo(() => klExperiment(p, q, sess.unit), [p, q, sess.unit])
+  const sess = useSession();
+  const [weight, setWeight] = useState(0.5);
+  const [manualFit, setManualFit] = useState<Fit>(() => momentMatching());
+  const [mode, setMode] = useState<'forward' | 'reverse' | 'manual'>('forward');
+  const p = useMemo(() => ({ ...mixture, w: weight }), [weight]);
+  const forward = useMemo(() => momentMatching(p), [p]);
+  const reverse = useMemo(() => reverseFit(p), [p]);
+  const q = mode === 'forward' ? forward : mode === 'reverse' ? reverse : manualFit;
+  const k = useMemo(() => klExperiment(p, q, sess.unit), [p, q, sess.unit]);
   function fit(rev: boolean) {
-    sess.play(false)
-    setMode(rev ? 'reverse' : 'forward')
+    sess.play(false);
+    setMode(rev ? 'reverse' : 'forward');
   }
   function drag(key: 'm' | 's', v: number) {
-    sess.play(false)
-    setMode('manual')
-    setManualFit({ ...q, [key]: clamp(v, key === 'm' ? -4 : 0.35, key === 'm' ? 4 : 3.8) })
+    sess.play(false);
+    setMode('manual');
+    setManualFit({ ...q, [key]: clamp(v, key === 'm' ? -4 : 0.35, key === 'm' ? 4 : 3.8) });
   }
   function weightChange(w: number) {
-    sess.play(false)
-    setWeight(w)
+    sess.play(false);
+    setWeight(w);
   }
   useEffect(() => {
-    if (!sess.playing) return
-    const start = performance.now()
+    if (!sess.playing) {
+      return;
+    }
+    const start = performance.now();
     const id = window.setInterval(() => {
-      const a = (1 - Math.cos(((performance.now() - start) * Math.PI) / 2200)) / 2
-      setManualFit({ m: forward.m + (reverse.m - forward.m) * a, s: forward.s + (reverse.s - forward.s) * a })
-      setMode('manual')
-    }, 50)
-    return () => clearInterval(id)
-  }, [sess.playing, forward, reverse])
-  const rev = mode === 'reverse',
-    status = rev ? '反向最优 · 锁定单峰' : mode === 'forward' ? '正向最优 · 覆盖双峰' : '手动高斯近似'
+      const a = (1 - Math.cos(((performance.now() - start) * Math.PI) / 2200)) / 2;
+      setManualFit({
+        m: forward.m + (reverse.m - forward.m) * a,
+        s: forward.s + (reverse.s - forward.s) * a,
+      });
+      setMode('manual');
+    }, 50);
+    return () => clearInterval(id);
+  }, [sess.playing, forward, reverse]);
+  const rev = mode === 'reverse';
+  const status = rev
+    ? '反向最优 · 锁定单峰'
+    : mode === 'forward'
+      ? '正向最优 · 覆盖双峰'
+      : '手动高斯近似';
   return (
     <LabLayout
       reset={() => sess.choose('kl_asymmetry')}
@@ -59,8 +69,20 @@ export function KL() {
             <p className="control-note">两个峰位于 −2.6 与 +2.6，标准差均为 0.65。</p>
           </Group>
           <Group title="高斯近似 Q">
-            <Slider label="中心位置 m" value={q.m} min={-4} max={4} onChange={(v) => drag('m', v)} />
-            <Slider label="标准差 s" value={q.s} min={0.35} max={3.8} onChange={(v) => drag('s', v)} />
+            <Slider
+              label="中心位置 m"
+              value={q.m}
+              min={-4}
+              max={4}
+              onChange={(v) => drag('m', v)}
+            />
+            <Slider
+              label="标准差 s"
+              value={q.s}
+              min={0.35}
+              max={3.8}
+              onChange={(v) => drag('s', v)}
+            />
           </Group>
         </>
       }
@@ -108,28 +130,33 @@ export function KL() {
         ],
       ]}
     />
-  )
+  );
 }
 export function MI() {
-  const s = useSession(),
-    [regime, setRegime] = useState<Channel>('linear'),
-    [rho, setRho] = useState(0.85),
-    [noise, setNoise] = useState(0.35),
-    [slice, setSlice] = useState(1),
-    [seed, setSeed] = useState(472)
-  const linear = regime === 'linear',
-    v = useMemo(() => mutualInfo(regime, rho, noise, s.unit), [regime, rho, noise, s.unit])
-  const points = useMemo(() => scatter(regime, rho, noise, seed), [regime, rho, noise, seed])
+  const s = useSession();
+  const [regime, setRegime] = useState<Channel>('linear');
+  const [rho, setRho] = useState(0.85);
+  const [noise, setNoise] = useState(0.35);
+  const [slice, setSlice] = useState(1);
+  const [seed, setSeed] = useState(472);
+  const linear = regime === 'linear';
+  const v = useMemo(() => mutualInfo(regime, rho, noise, s.unit), [regime, rho, noise, s.unit]);
+  const points = useMemo(() => scatter(regime, rho, noise, seed), [regime, rho, noise, seed]);
   const change = (regime: Channel) => {
-    s.play(false)
-    setRegime(regime)
-  }
+    s.play(false);
+    setRegime(regime);
+  };
   useEffect(() => {
-    if (!s.playing) return
-    let phase = 0
-    const id = setInterval(() => setSlice(2 * Math.sin((phase += 0.07))), 60)
-    return () => clearInterval(id)
-  }, [s.playing])
+    if (!s.playing) {
+      return;
+    }
+    let phase = 0;
+    const id = setInterval(() => {
+      phase += 0.07;
+      setSlice(2 * Math.sin(phase));
+    }, 60);
+    return () => clearInterval(id);
+  }, [s.playing]);
   return (
     <LabLayout
       reset={() => s.choose('mutual_info')}
@@ -148,7 +175,13 @@ export function MI() {
             {linear ? (
               <Slider label="线性相关 ρ" min={-0.96} max={0.96} value={rho} onChange={setRho} />
             ) : (
-              <Slider label="噪声标准差 σε" min={0.15} max={1.5} value={noise} onChange={setNoise} />
+              <Slider
+                label="噪声标准差 σε"
+                min={0.15}
+                max={1.5}
+                value={noise}
+                onChange={setNoise}
+              />
             )}
           </Group>
           <Group title="条件切片">
@@ -158,8 +191,8 @@ export function MI() {
               max={2.5}
               value={slice}
               onChange={(v) => {
-                s.play(false)
-                setSlice(v)
+                s.play(false);
+                setSlice(v);
               }}
             />
             <p className="control-note">竖线标记给定的 X。下图显示此处 Y 的条件概率密度。</p>
@@ -217,5 +250,5 @@ export function MI() {
         ],
       ]}
     />
-  )
+  );
 }

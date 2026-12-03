@@ -1,16 +1,17 @@
-import { useMemo, useState } from 'react'
-import { computeACF, computeEBFMI, computeESS, computeRankSplitRhat } from '../engine/diagnostics'
-import { mean } from '../engine/mathUtils'
-import type { Runner } from '../engine/runner'
-import type { Axis, Point, PresetId } from '../engine/types'
-import { Segment } from './ControlRail'
-import { InsightCard } from './InsightCard'
-import { TraceChart } from './TraceChart'
-import { EnergyChart } from './EnergyChart'
-import { AcfChart } from './AcfChart'
-import { RegressionDataCard } from './RegressionDataCard'
-export type Tab = 'acf' | 'energy'
-const format = (v: number | null, d = 0) => (v === null ? '—' : v === Infinity ? '∞' : v.toFixed(d))
+import { useMemo, useState } from 'react';
+import { computeACF, computeEBFMI, computeESS, computeRankSplitRhat } from '../engine/diagnostics';
+import { mean } from '../engine/mathUtils';
+import type { Runner } from '../engine/runner';
+import type { Axis, Point, PresetId } from '../engine/types';
+import { AcfChart } from './AcfChart';
+import { Segment } from './ControlRail';
+import { EnergyChart } from './EnergyChart';
+import { InsightCard } from './InsightCard';
+import { RegressionDataCard } from './RegressionDataCard';
+import { TraceChart } from './TraceChart';
+export type Tab = 'acf' | 'energy';
+const format = (v: number | null, d = 0) =>
+  v === null ? '—' : v === Infinity ? '∞' : v.toFixed(d);
 function Kpi({
   name,
   value,
@@ -18,14 +19,19 @@ function Kpi({
   title,
   state = '',
 }: {
-  name: string
-  value: string
-  sub: string
-  title: string
-  state?: string
+  name: string;
+  value: string;
+  sub: string;
+  title: string;
+  state?: string;
 }) {
   return (
-    <div tabIndex={0} className={'kpi ' + state} title={title} aria-label={name + ' ' + value + '。' + title}>
+    <div
+      tabIndex={0}
+      className={'kpi ' + state}
+      title={title}
+      aria-label={name + ' ' + value + '。' + title}
+    >
       <div>
         <span>{name}</span>
         {state && <i />}
@@ -36,7 +42,7 @@ function Kpi({
         {title}
       </span>
     </div>
-  )
+  );
 }
 export function DiagnosticsPanel({
   r,
@@ -49,35 +55,39 @@ export function DiagnosticsPanel({
   points,
   custom,
 }: {
-  r: Runner
-  version: number
-  id: PresetId
-  warm: boolean
-  tab: Tab
-  setTab: (t: Tab) => void
-  act: () => void
-  points: (p: Point[]) => void
-  custom: boolean
+  r: Runner;
+  version: number;
+  id: PresetId;
+  warm: boolean;
+  tab: Tab;
+  setTab: (t: Tab) => void;
+  act: () => void;
+  points: (p: Point[]) => void;
+  custom: boolean;
 }) {
-  const [axis, setAxis] = useState<Axis>(0),
-    c = r.config,
-    grad = c.sampler === 'nuts' || c.sampler === 'hmc',
-    labels = r.displayTarget.paramLabels
+  const [axis, setAxis] = useState<Axis>(0);
+  const c = r.config;
+  const grad = c.sampler === 'nuts' || c.sampler === 'hmc';
+  const labels = r.displayTarget.paramLabels;
   const stats = useMemo(() => {
-    const chains = r.chains.map((ch) => ch.records),
-      post = chains.map((ch) => ch.filter((s) => !s.isWarmup)),
-      all = post.flat()
+    const chains = r.chains.map((ch) => ch.records);
+    const post = chains.map((ch) => ch.filter((s) => !s.isWarmup));
+    const all = post.flat();
     const dimensions = ([0, 1] as const).map((a) => {
-      const vals = post.map((ch) => ch.map((s) => s.displayQ[a]))
-      const n = Math.min(...vals.map((ch) => ch.length))
-      const aligned = vals.map((ch) => ch.slice(ch.length - n))
-      return { rhat: computeRankSplitRhat(aligned), ...computeESS(aligned), acf: computeACF(vals) }
-    })
-    const energies = post.map((ch) => ch.flatMap((s) => (s.energy === undefined ? [] : [s.energy])))
-    const [a, b] = dimensions
+      const vals = post.map((ch) => ch.map((s) => s.displayQ[a]));
+      const n = Math.min(...vals.map((ch) => ch.length));
+      const aligned = vals.map((ch) => ch.slice(ch.length - n));
+      return { rhat: computeRankSplitRhat(aligned), ...computeESS(aligned), acf: computeACF(vals) };
+    });
+    const energies = post.map((ch) =>
+      ch.flatMap((s) => (s.energy === undefined ? [] : [s.energy])),
+    );
+    const [a, b] = dimensions;
     const worst = (x: number | null, y: number | null, fn: (x: number, y: number) => number) =>
-      x === null || y === null ? null : fn(x, y)
-    const regressionDraws = post.flatMap((ch) => ch.slice(-Math.ceil(24 / chains.length)).map((s) => s.q))
+      x === null || y === null ? null : fn(x, y);
+    const regressionDraws = post.flatMap((ch) =>
+      ch.slice(-Math.ceil(24 / chains.length)).map((s) => s.q),
+    );
     return {
       chains,
       all,
@@ -92,8 +102,8 @@ export function DiagnosticsPanel({
       accept: all.length
         ? mean(all.map((s) => (c.sampler === 'nuts' ? s.acceptProb : Number(s.accepted))))
         : null,
-    }
-  }, [r, version, c.sampler])
+    };
+  }, [r, version, c.sampler]);
   const breakdown = stats.dimensions
     .map(
       (d, i) =>
@@ -105,7 +115,7 @@ export function DiagnosticsPanel({
         ' / Tail ' +
         format(d.tailEss),
     )
-    .join('\n')
+    .join('\n');
   return (
     <aside className={'diagnostics' + (c.target === 'bayesian_regression' ? ' with-reg' : '')}>
       <div className="column-label">
@@ -126,7 +136,9 @@ export function DiagnosticsPanel({
                 : '两维最大值'
           }
           title={breakdown}
-          state={stats.rhat === null ? '' : stats.rhat > 1.05 ? 'bad' : stats.rhat > 1.01 ? 'warn' : 'ok'}
+          state={
+            stats.rhat === null ? '' : stats.rhat > 1.05 ? 'bad' : stats.rhat > 1.01 ? 'warn' : 'ok'
+          }
         />
         <Kpi
           name="Bulk-ESS"
@@ -138,7 +150,9 @@ export function DiagnosticsPanel({
           name="接受率"
           value={stats.accept === null ? '—' : format(100 * stats.accept, 1) + '%'}
           sub={grad ? '目标 ' + c.targetAccept.toFixed(2) : '预热后转移'}
-          title={c.sampler === 'nuts' ? '各预热后树内蛙跳接受概率的逐转移平均' : '预热后接受转移占比'}
+          title={
+            c.sampler === 'nuts' ? '各预热后树内蛙跳接受概率的逐转移平均' : '预热后接受转移占比'
+          }
         />
         <Kpi
           name="发散步"
@@ -170,7 +184,9 @@ export function DiagnosticsPanel({
           <div className="chart-area">
             <TraceChart chains={stats.chains} axis={axis} warmup={c.warmup} showWarm={warm} />
           </div>
-          <div className="chart-foot">迭代步数{warm && c.warmup > 0 ? ' · 阴影为预热阶段' : ''}</div>
+          <div className="chart-foot">
+            迭代步数{warm && c.warmup > 0 ? ' · 阴影为预热阶段' : ''}
+          </div>
         </div>
         <div className="lower-block">
           <Segment
@@ -196,5 +212,5 @@ export function DiagnosticsPanel({
       </section>
       <InsightCard id={id} c={c} divergent={stats.div > 0} act={act} custom={custom} />
     </aside>
-  )
+  );
 }

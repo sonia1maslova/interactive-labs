@@ -1,16 +1,29 @@
-export const modules = { entropy: '熵与 KL 非对称', jeffreys: 'Jeffreys 不变性', conjugate: '共轭逐样本更新' }
-export type Module = keyof typeof modules
+export const modules = {
+  entropy: '熵与 KL 非对称',
+  jeffreys: 'Jeffreys 不变性',
+  conjugate: '共轭逐样本更新',
+};
+export type Module = keyof typeof modules;
 interface Props {
-  module: Module
-  change: (m: Module) => void
-  embed: boolean
-  dark: boolean
-  present: boolean
-  theme: () => void
-  presentation: () => void
-  formula: () => void
+  module: Module;
+  change: (m: Module) => void;
+  embed: boolean;
+  dark: boolean;
+  present: boolean;
+  theme: () => void;
+  presentation: () => void;
+  formula: () => void;
 }
-export function Masthead({ module, change, embed, dark, present, theme, presentation, formula }: Props) {
+export function Masthead({
+  module,
+  change,
+  embed,
+  dark,
+  present,
+  theme,
+  presentation,
+  formula,
+}: Props) {
   return (
     <header className="masthead">
       <div className="brand">
@@ -47,5 +60,5 @@ export function Masthead({ module, change, embed, dark, present, theme, presenta
         </button>
       </div>
     </header>
-  )
+  );
 }

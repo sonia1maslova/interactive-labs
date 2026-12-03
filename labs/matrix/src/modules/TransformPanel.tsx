@@ -1,10 +1,10 @@
-import { det2, rank2, trace2, frobeniusNorm2 } from '../math/mat2'
-import { fmt } from './types'
-import { Editor, Presets, Readings, Section, Toggle, type PanelProps } from './PanelParts'
+import { det2, frobeniusNorm2, rank2, trace2 } from '../math/mat2';
+import { Editor, type PanelProps, Presets, Readings, Section, Toggle } from './PanelParts';
+import { fmt } from './types';
 export function TransformPanel(props: PanelProps) {
-  const { s, set } = props,
-    d = det2(s.A),
-    r = rank2(s.A)
+  const { s, set } = props;
+  const d = det2(s.A);
+  const r = rank2(s.A);
   const note =
     r === 0
       ? '所有向量都落到原点。整个输入平面都是零空间。'
@@ -14,7 +14,7 @@ export function TransformPanel(props: PanelProps) {
           ? '两个基向量的绕行方向反转。斜线区域的面积是原单位正方形的 ' + fmt(Math.abs(d)) + ' 倍。'
           : Math.abs(d - 1) < 1e-9
             ? '单位正方形变换后的面积仍为 1。观察两条基向量的夹角和长度，便能看出形状是否改变。'
-            : '单位正方形的面积变为 ' + fmt(d) + '。两列分别给出横向与纵向单位向量的落点。'
+            : '单位正方形的面积变为 ' + fmt(d) + '。两列分别给出横向与纵向单位向量的落点。';
   return (
     <>
       <Editor {...props} />
@@ -34,5 +34,5 @@ export function TransformPanel(props: PanelProps) {
         note={note}
       />
     </>
-  )
+  );
 }

@@ -1,0 +1,108 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "files": {
+    "includes": [
+      "portal/**/*.{ts,tsx,js,mjs,css,json}",
+      "scripts/**/*.{ts,tsx,js,mjs,css,json}",
+      "tracks/**/*.{ts,tsx,js,mjs,css,json}",
+      "labs/**/*.{ts,tsx,js,mjs,css,json}",
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/.qa",
+      "!!**/.vite",
+      "!!**/package-lock.json"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "css": {
+    "formatter": {
+      "enabled": true,
+      "indentWidth": 2,
+      "lineWidth": 100
+    }
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "style": {
+        "useSingleVarDeclarator": "error",
+        "useBlockStatements": "error"
+      },
+      "preset": "recommended",
+      "complexity": {
+        "noCommaOperator": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "{portal,labs}/**/*.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useButtonType": "warn"
+          },
+          "suspicious": {
+            "noArrayIndexKey": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "labs/**/*.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useAriaPropsSupportedByRole": "warn",
+            "useKeyWithClickEvents": "warn",
+            "useSemanticElements": "warn",
+            "noNoninteractiveTabindex": "warn",
+            "noStaticElementInteractions": "warn",
+            "noAutofocus": "warn"
+          },
+          "correctness": {
+            "useExhaustiveDependencies": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "labs/**/MathFormula.tsx"
+      ],
+      "linter": {
+        "rules": {
+          "security": {
+            "noDangerouslySetInnerHtml": "warn"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "labs/**/*.css"
+      ],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "useGenericFontNames": "warn"
+          }
+        }
+      }
+    }
+  ]
+}

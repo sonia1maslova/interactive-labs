@@ -1,6 +1,6 @@
-import { moduleIds, moduleNames, type ModuleId } from '../modules/types'
-import { type Theme } from '../render/themePalette'
-import { Icon, Mark } from './Icons'
+import { type ModuleId, moduleIds, moduleNames } from '../modules/types';
+import { type Theme } from '../render/themePalette';
+import { Icon, Mark } from './Icons';
 export function Header({
   module,
   theme,
@@ -8,18 +8,21 @@ export function Header({
   toggleTheme,
   present,
 }: {
-  module: ModuleId
-  theme: Theme
-  choose: (m: ModuleId) => void
-  toggleTheme: () => void
-  present: () => void
+  module: ModuleId;
+  theme: Theme;
+  choose: (m: ModuleId) => void;
+  toggleTheme: () => void;
+  present: () => void;
 }) {
   return (
     <header>
       <div className="brand">
-        {typeof window !== 'undefined' && window.location.protocol !== 'file:' &&
+        {typeof window !== 'undefined' &&
+          window.location.protocol !== 'file:' &&
           new URLSearchParams(window.location.search).get('embed') !== '1' && (
-            <a className="hub-back" href="../" title="返回全部实验室">← 总览</a>
+            <a className="hub-back" href="../" title="返回全部实验室">
+              ← 总览
+            </a>
           )}
         <Mark />
         <div>
@@ -51,5 +54,5 @@ export function Header({
         </button>
       </div>
     </header>
-  )
+  );
 }

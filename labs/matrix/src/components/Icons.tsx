@@ -10,7 +10,7 @@ export type IconName =
   | 'hidden'
   | 'hand'
   | 'volume'
-  | 'rotate'
+  | 'rotate';
 const paths: Record<IconName, React.ReactNode> = {
   sun: (
     <>
@@ -45,7 +45,7 @@ const paths: Record<IconName, React.ReactNode> = {
   ),
   volume: <path d="m3 6 9-4 9 4v12l-9 4-9-4Zm0 0 9 5 9-5m-9 5v11" />,
   rotate: <path d="M4 11a8 8 0 1 1 2 7M4 4v7h7" />,
-}
+};
 export function Icon({ name, size = 17 }: { name: IconName; size?: number }) {
   return (
     <svg
@@ -61,7 +61,7 @@ export function Icon({ name, size = 17 }: { name: IconName; size?: number }) {
     >
       {paths[name]}
     </svg>
-  )
+  );
 }
 export function Mark() {
   return (
@@ -75,5 +75,5 @@ export function Mark() {
       />
       <path d="m4 28 19-0.1" stroke="var(--math-j-hat)" strokeWidth="2" />
     </svg>
-  )
+  );
 }

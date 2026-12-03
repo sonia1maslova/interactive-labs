@@ -1,10 +1,10 @@
-import { det2, transformAt } from '../math/mat2'
-import { det3, mix3, I3 } from '../math/mat3'
-import { eigen2 } from '../math/eigen2'
-import { smootherstep } from '../math/easing'
-import { fmt, type Scene } from './types'
+import { smootherstep } from '../math/easing';
+import { eigen2 } from '../math/eigen2';
+import { det2, transformAt } from '../math/mat2';
+import { det3, I3, mix3 } from '../math/mat3';
+import { fmt, type Scene } from './types';
 export function stageInfo(s: Scene) {
-  const t = s.t
+  const t = s.t;
   switch (s.module) {
     case 'transform':
       return {
@@ -13,7 +13,7 @@ export function stageInfo(s: Scene) {
         detail: '定向面积  ' + fmt(det2(transformAt(s.A, t)), 3),
         stops: ['I', 'A'],
         hint: '拖拽基向量 · Shift 吸附',
-      }
+      };
     case 'svd':
       return {
         title: 'SVD 分解剧场',
@@ -26,9 +26,9 @@ export function stageInfo(s: Scene) {
               : '第三幕 · 输出空间定向',
         stops: ['I', 'Vᵀ', 'Σ', 'U'],
         hint: '拖动时间轴，观察三幕分解',
-      }
+      };
     case 'eigen': {
-      const k = eigen2(s.A).kind
+      const k = eigen2(s.A).kind;
       return {
         title: '特征值与相平面',
         tex: 'A\\mathbf v=\\lambda\\mathbf v',
@@ -40,7 +40,7 @@ export function stageInfo(s: Scene) {
         }[k],
         stops: ['k = 0', '2', '4', '6', '8'],
         hint: '拖拽初值 x₀ · 观察离散轨道',
-      }
+      };
     }
     case 'projection':
       return s.sub === 'qr'
@@ -70,7 +70,7 @@ export function stageInfo(s: Scene) {
               detail: '垂足给出到子空间的最近距离',
               stops: ['b', '投影'],
               hint: '拖拽向量 a 与 b',
-            }
+            };
     case 'pca3d':
       return s.sub === '3d'
         ? {
@@ -94,6 +94,6 @@ export function stageInfo(s: Scene) {
                   : '白化变换进行中',
             stops: ['原始', '白化'],
             hint: '原始帧可拖拽主轴 · 滚轮缩放',
-          }
+          };
   }
 }

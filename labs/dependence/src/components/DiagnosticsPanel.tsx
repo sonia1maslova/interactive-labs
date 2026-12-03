@@ -1,8 +1,8 @@
-import type { DiagnosticReport } from '../engine/types'
-import { SigmaCard } from './SigmaCard'
-import { FprChart } from './FprChart'
-import { PValueHist } from './PValueHist'
-import { InsightCard, type Insight } from './InsightCard'
+import type { DiagnosticReport } from '../engine/types';
+import { FprChart } from './FprChart';
+import { type Insight, InsightCard } from './InsightCard';
+import { PValueHist } from './PValueHist';
+import { SigmaCard } from './SigmaCard';
 export function DiagnosticsPanel({
   d,
   dark,
@@ -10,11 +10,11 @@ export function DiagnosticsPanel({
   structure,
   insight,
 }: {
-  d: DiagnosticReport
-  dark: boolean
-  naive: boolean
-  structure: string
-  insight: Insight
+  d: DiagnosticReport;
+  dark: boolean;
+  naive: boolean;
+  structure: string;
+  insight: Insight;
 }) {
   return (
     <aside className="diagnostics" aria-label="统计诊断">
@@ -28,5 +28,5 @@ export function DiagnosticsPanel({
       </section>
       <InsightCard {...insight} />
     </aside>
-  )
+  );
 }

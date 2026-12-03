@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useId } from 'react'
+import { type CSSProperties, type ReactNode, useId } from 'react';
 export function Slider({
   label,
   value,
@@ -8,15 +8,15 @@ export function Slider({
   onChange,
   digits = 2,
 }: {
-  label: string
-  value: number
-  min: number
-  max: number
-  step?: number
-  onChange: (v: number) => void
-  digits?: number
+  label: string;
+  value: number;
+  min: number;
+  max: number;
+  step?: number;
+  onChange: (v: number) => void;
+  digits?: number;
 }) {
-  const id = useId()
+  const id = useId();
   return (
     <div className="slider">
       <div>
@@ -34,7 +34,7 @@ export function Slider({
         style={{ '--fill': ((value - min) / (max - min)) * 100 + '%' } as CSSProperties}
       />
     </div>
-  )
+  );
 }
 export function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -42,7 +42,7 @@ export function Group({ title, children }: { title: string; children: ReactNode 
       <h2>{title}</h2>
       {children}
     </section>
-  )
+  );
 }
 export function Toggle<T extends string>({
   label,
@@ -50,10 +50,10 @@ export function Toggle<T extends string>({
   value,
   onChange,
 }: {
-  label: string
-  choices: readonly (readonly [T, string])[]
-  value: T
-  onChange: (v: T) => void
+  label: string;
+  choices: readonly (readonly [T, string])[];
+  value: T;
+  onChange: (v: T) => void;
 }) {
   return (
     <div className="seg" role="group" aria-label={label}>
@@ -63,7 +63,7 @@ export function Toggle<T extends string>({
         </button>
       ))}
     </div>
-  )
+  );
 }
 export function Select<T extends string>({
   label,
@@ -71,10 +71,10 @@ export function Select<T extends string>({
   value,
   onChange,
 }: {
-  label: string
-  choices: readonly (readonly [T, string])[]
-  value: T
-  onChange: (v: T) => void
+  label: string;
+  choices: readonly (readonly [T, string])[];
+  value: T;
+  onChange: (v: T) => void;
 }) {
   return (
     <label className="select">
@@ -87,10 +87,14 @@ export function Select<T extends string>({
         ))}
       </select>
     </label>
-  )
+  );
 }
 export const presets = {
-  kl_asymmetry: ['高斯近似与双峰目标', '比较两个方向的 KL 散度', 'M1 22Q7 22 10 9T19 14T29 13T39 14T47 22'],
+  kl_asymmetry: [
+    '高斯近似与双峰目标',
+    '比较两个方向的 KL 散度',
+    'M1 22Q7 22 10 9T19 14T29 13T39 14T47 22',
+  ],
   mutual_info: ['互信息与非线性通道', '比较线性相关与统计依赖', 'M1 4Q24 41 47 4'],
   flat_trap: ['扁平先验重参数化陷阱', '从概率换到对数几率', 'M1 23C13 23 13 5 24 5S35 23 47 23'],
   arcsin_geometry: ['Arcsin 几何展平', '等信息距离下的均匀密度', 'M1 3Q6 35 24 19Q41 32 47 3'],
@@ -105,10 +109,18 @@ export const presets = {
     '第 10 步注入偏离均值的观测',
     'M1 21L9 19L15 21L20 17L25 21L29 2L33 20L39 17L47 20',
   ],
-} as const
-export type Preset = keyof typeof presets
-export function PresetCard({ id, active, click }: { id: Preset; active: boolean; click: () => void }) {
-  const [name, note, path] = presets[id]
+} as const;
+export type Preset = keyof typeof presets;
+export function PresetCard({
+  id,
+  active,
+  click,
+}: {
+  id: Preset;
+  active: boolean;
+  click: () => void;
+}) {
+  const [name, note, path] = presets[id];
   return (
     <button className="preset" data-preset={id} aria-pressed={active} onClick={click}>
       <svg viewBox="0 0 48 28" fill="none" aria-hidden="true">
@@ -119,5 +131,5 @@ export function PresetCard({ id, active, click }: { id: Preset; active: boolean;
         <small>{note}</small>
       </span>
     </button>
-  )
+  );
 }

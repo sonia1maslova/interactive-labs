@@ -1,12 +1,12 @@
-import { useEffect, useRef } from 'react'
-import { MathFormula } from './MathFormula'
+import { useEffect, useRef } from 'react';
+import { MathFormula } from './MathFormula';
 export function FormulaModal({ close }: { close: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
+  const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    const node = ref.current!
-    node.showModal()
-    return () => node.close()
-  }, [])
+    const node = ref.current!;
+    node.showModal();
+    return () => node.close();
+  }, []);
   const notes = [
     [
       '统一框架',
@@ -28,17 +28,19 @@ export function FormulaModal({ close }: { close: () => void }) {
       '预白化先估计相邻时刻的相关，再检验两个残差序列。循环移位和相位随机化提供保留时间结构的参照。',
       String.raw`\tilde x_t=x_t-\hat\phi_x x_{t-1},\quad |\mathcal F(x^*)_k|=|\mathcal F(x)_k|`,
     ],
-  ]
+  ];
   return (
     <dialog
       ref={ref}
       className="formula-modal"
       onCancel={(e) => {
-        e.preventDefault()
-        close()
+        e.preventDefault();
+        close();
       }}
       onClick={(e) => {
-        if (e.target === ref.current) close()
+        if (e.target === ref.current) {
+          close();
+        }
       }}
       aria-labelledby="formula-title"
     >
@@ -58,5 +60,5 @@ export function FormulaModal({ close }: { close: () => void }) {
         ))}
       </div>
     </dialog>
-  )
+  );
 }

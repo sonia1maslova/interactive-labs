@@ -1,5 +1,6 @@
-import { MathFormula } from './MathFormula'
-import type { Config, PresetId } from '../engine/types'
+import type { Config, PresetId } from '../engine/types';
+import { MathFormula } from './MathFormula';
+
 const lessons = {
   canyon: {
     title: '为什么链走不出峡谷？',
@@ -31,7 +32,7 @@ const lessons = {
     tex: String.raw`x_i^{\,c}=x_i-\bar x,\qquad \textstyle\sum_i x_i^{\,c}=0`,
     cta: '一键中心化自变量 x',
   },
-}
+};
 export function InsightCard({
   id,
   c,
@@ -39,13 +40,13 @@ export function InsightCard({
   act,
   custom,
 }: {
-  id: PresetId
-  c: Config
-  divergent: boolean
-  act: () => void
-  custom: boolean
+  id: PresetId;
+  c: Config;
+  divergent: boolean;
+  act: () => void;
+  custom: boolean;
 }) {
-  const item = lessons[id]
+  const item = lessons[id];
   const cta = custom
     ? '恢复教学预设'
     : id === 'funnel' && c.parameterization === 'ncp'
@@ -58,7 +59,7 @@ export function InsightCard({
             ? '恢复小步长 ε = 0.45'
             : id === 'regression' && Math.abs(c.points.reduce((s, p) => s + p.x, 0)) < 1e-8
               ? '恢复原始数据'
-              : item.cta
+              : item.cta;
   return (
     <section className={'insight card' + (divergent ? ' danger-edge' : '')}>
       <h2>数学直觉</h2>
@@ -81,5 +82,5 @@ export function InsightCard({
         {cta} <span>→</span>
       </button>
     </section>
-  )
+  );
 }

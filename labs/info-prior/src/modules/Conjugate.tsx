@@ -1,56 +1,61 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react';
+import { Group, Select, Slider } from '../components/Controls';
+import { fixed, RaceDiagnostics } from '../components/Diagnostics';
+import { type Explanation, LabLayout, Playback, useSession } from '../components/LabLayout';
+import { Stage } from '../components/Stage';
 import {
+  advance,
+  appendData,
+  type Config,
+  type Family,
   initialRace,
   presetRace,
   settings,
-  advance,
-  appendData,
-  type Family,
-  type Config,
-} from '../engine/conjugate'
-import { Group, Slider, Select } from '../components/Controls'
-import { LabLayout, useSession, Playback, type Explanation } from '../components/LabLayout'
-import { RaceDiagnostics, fixed } from '../components/Diagnostics'
-import { Stage } from '../components/Stage'
+} from '../engine/conjugate';
+
 const names: Record<Family, string> = {
   beta: 'Beta–Binomial',
   normal: 'Normal–Normal',
   gamma: 'Gamma–Poisson',
-}
+};
 const formulas: Record<Family, string> = {
   beta: String.raw`\theta\mid x_{1:n}\sim\mathrm{Beta}(\alpha_0+\sum x_i,\,\beta_0+n-\sum x_i)`,
   normal: String.raw`\mu\mid x_{1:n}\sim\mathcal N(\mu_n,\tau_n^2),\quad \tau_n^{-2}=\tau_0^{-2}+n/\sigma^2`,
   gamma: String.raw`\lambda\mid x_{1:n}\sim\mathrm{Gamma}(\alpha_0+\sum x_i,\,\beta_0+n)`,
-}
+};
 const labels: Record<Family, string> = {
   beta: 'Jeffreys 参考先验 Beta(0.5, 0.5)',
   normal: '弱信息参考先验 N(0, 10²)',
   gamma: '弱信息参考先验 Gamma(0.5, 0.01)',
-}
+};
 export function Conjugate() {
-  const s = useSession(),
-    [r, setRace] = useState(() => presetRace(settings[s.preset === 'surprise_spike' ? 'normal' : 'beta']))
-  const { config } = r,
-    f = config.family,
-    normal = f === 'normal',
-    beta = f === 'beta'
+  const s = useSession();
+  const [r, setRace] = useState(() =>
+    presetRace(settings[s.preset === 'surprise_spike' ? 'normal' : 'beta']),
+  );
+  const { config } = r;
+  const f = config.family;
+  const normal = f === 'normal';
+  const beta = f === 'beta';
   const changeFamily = (family: Family) => {
-    s.play(false)
-    setRace(presetRace(settings[family]))
-  }
+    s.play(false);
+    setRace(presetRace(settings[family]));
+  };
   const parameter = (key: 'truth' | 'a' | 'b', v: number) => {
-    s.play(false)
+    s.play(false);
     setRace((old) => {
-      const cfg: Config = { ...old.config, [key]: v }
-      return key === 'truth' ? presetRace(cfg) : appendData(initialRace(cfg), old.observations)
-    })
-  }
-  const add = (n: number, conflict = false) => setRace((old) => advance(old, n, conflict))
+      const cfg: Config = { ...old.config, [key]: v };
+      return key === 'truth' ? presetRace(cfg) : appendData(initialRace(cfg), old.observations);
+    });
+  };
+  const add = (n: number, conflict = false) => setRace((old) => advance(old, n, conflict));
   useEffect(() => {
-    if (!s.playing) return
-    const id = setInterval(() => setRace((old) => advance(old, 1)), 480)
-    return () => clearInterval(id)
-  }, [s.playing])
+    if (!s.playing) {
+      return;
+    }
+    const id = setInterval(() => setRace((old) => advance(old, 1)), 480);
+    return () => clearInterval(id);
+  }, [s.playing]);
   const explain: Explanation[] = [
     [
       '共轭更新',
@@ -77,12 +82,12 @@ export function Conjugate() {
         ? '伯努利的 Jeffreys 先验可归一化，可直接计算距初始先验的 KL。'
         : '该族在无界参数域上的 Jeffreys 先验不可归一化。使用适当的弱信息参考先验，使 n = 0 时和后续的累计 KL 均有明确定义。',
     ],
-  ]
+  ];
   return (
     <LabLayout
       reset={() => {
-        s.play(false)
-        setRace(initialRace(config))
+        s.play(false);
+        setRace(initialRace(config));
       }}
       resetLabel="↺ 重置至 n = 0"
       controls={
@@ -162,8 +167,10 @@ export function Conjugate() {
           </button>
         </Stage>
       }
-      diag={<RaceDiagnostics r={r} unit={s.unit} action={() => (normal ? add(1, true) : add(80))} />}
+      diag={
+        <RaceDiagnostics r={r} unit={s.unit} action={() => (normal ? add(1, true) : add(80))} />
+      }
       explain={explain}
     />
-  )
+  );
 }

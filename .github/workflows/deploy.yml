@@ -26,6 +26,7 @@ jobs:
           for dir in . portal labs/mcmc labs/matrix labs/dependence labs/info-prior labs/neural-signal tracks/linear-algebra tracks/bayesian-info tracks/statistical-inference tracks/signal-dynamics; do
             npm --prefix "$dir" install --no-audit --no-fund
           done
+      - run: npm run check
       - run: npm run test:all
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3

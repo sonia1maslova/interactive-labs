@@ -1,5 +1,5 @@
-import { useMemo } from 'react'
-import katex from 'katex'
+import katex from 'katex';
+import { useMemo } from 'react';
 export function MathFormula({ tex, block = false }: { tex: string; block?: boolean }) {
   const html = useMemo(
     () =>
@@ -11,6 +11,6 @@ export function MathFormula({ tex, block = false }: { tex: string; block?: boole
         strict: 'ignore',
       }),
     [tex, block],
-  )
-  return <span className="math" dangerouslySetInnerHTML={{ __html: html }} />
+  );
+  return <span className="math" dangerouslySetInnerHTML={{ __html: html }} />;
 }

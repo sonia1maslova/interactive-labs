@@ -1,17 +1,18 @@
-import { useMemo, useState, useEffect } from 'react'
+import { useEffect, useMemo, useState } from 'react';
+import { Group, Select, Slider, Toggle } from '../components/Controls';
+import { JeffDiagnostics } from '../components/Diagnostics';
+import { LabLayout, Playback, useSession } from '../components/LabLayout';
+import { Stage } from '../components/Stage';
 import {
   coordinates,
-  transforms,
+  type Family,
   jeffreysExperiment,
-  thetaSymbol,
   type Rule,
   type Transform,
-  type Family,
-} from '../engine/jeffreys'
-import { LabLayout, useSession, Playback } from '../components/LabLayout'
-import { Group, Slider, Select, Toggle } from '../components/Controls'
-import { JeffDiagnostics } from '../components/Diagnostics'
-import { Stage } from '../components/Stage'
+  thetaSymbol,
+  transforms,
+} from '../engine/jeffreys';
+
 const formulas: Record<Transform, string> = {
   logit: String.raw`\eta=\log\tfrac{\theta}{1-\theta}`,
   arcsin: String.raw`\alpha=2\arcsin\sqrt\theta`,
@@ -21,27 +22,33 @@ const formulas: Record<Transform, string> = {
   log_sd: String.raw`\xi=\log\sigma`,
   sqrt: String.raw`u=\sqrt\lambda`,
   log: String.raw`\nu=\log\lambda`,
-}
+};
 const families: readonly (readonly [Family, string])[] = [
   ['binomial', '伯努利概率 θ'],
   ['normal_sd', '正态标准差 σ'],
   ['poisson', '泊松速率 λ'],
-]
+];
 export function Jeffreys() {
-  const s = useSession(),
-    [tr, setTr] = useState<Transform>(
-      s.preset === 'arcsin_geometry' ? 'arcsin' : s.preset === 'variance_scale' ? 'precision' : 'logit',
-    )
-  const [rule, setRule] = useState<Rule>(s.preset === 'arcsin_geometry' ? 'jeffreys' : 'flat'),
-    [mark, setMark] = useState(7)
-  const r = useMemo(() => jeffreysExperiment(tr, rule, s.unit), [tr, rule, s.unit]),
-    family = r.c.family,
-    symbol = thetaSymbol[family]
+  const s = useSession();
+  const [tr, setTr] = useState<Transform>(
+    s.preset === 'arcsin_geometry'
+      ? 'arcsin'
+      : s.preset === 'variance_scale'
+        ? 'precision'
+        : 'logit',
+  );
+  const [rule, setRule] = useState<Rule>(s.preset === 'arcsin_geometry' ? 'jeffreys' : 'flat');
+  const [mark, setMark] = useState(7);
+  const r = useMemo(() => jeffreysExperiment(tr, rule, s.unit), [tr, rule, s.unit]);
+  const family = r.c.family;
+  const symbol = thetaSymbol[family];
   useEffect(() => {
-    if (!s.playing) return
-    const id = setInterval(() => setMark((i) => (i + 1) % 16), 320)
-    return () => clearInterval(id)
-  }, [s.playing])
+    if (!s.playing) {
+      return;
+    }
+    const id = setInterval(() => setMark((i) => (i + 1) % 16), 320);
+    return () => clearInterval(id);
+  }, [s.playing]);
   return (
     <LabLayout
       reset={() => s.choose(s.preset)}
@@ -57,7 +64,10 @@ export function Jeffreys() {
             <Select
               label="新坐标"
               value={tr}
-              choices={transforms(family).map((t) => [t, coordinates[t].label + ' ' + coordinates[t].symbol])}
+              choices={transforms(family).map((t) => [
+                t,
+                coordinates[t].label + ' ' + coordinates[t].symbol,
+              ])}
               onChange={setTr}
             />
             <Toggle
@@ -79,8 +89,8 @@ export function Jeffreys() {
               digits={0}
               value={mark + 1}
               onChange={(v) => {
-                s.play(false)
-                setMark(v - 1)
+                s.play(false);
+                setMark(v - 1);
               }}
             />
           </Group>
@@ -90,7 +100,11 @@ export function Jeffreys() {
         <Stage
           title={rule === 'flat' ? '扁平先验的坐标陷阱' : 'Jeffreys 先验的坐标不变性'}
           subtitle={
-            '把同一条先验从 ' + symbol + ' 推送到 ' + r.c.symbol + '，再与新坐标上直接定义的先验比较。'
+            '把同一条先验从 ' +
+            symbol +
+            ' 推送到 ' +
+            r.c.symbol +
+            '，再与新坐标上直接定义的先验比较。'
           }
           formula={
             formulas[tr] +
@@ -110,7 +124,11 @@ export function Jeffreys() {
         </Stage>
       }
       diag={
-        <JeffDiagnostics r={r} unit={s.unit} flip={() => setRule(rule === 'flat' ? 'jeffreys' : 'flat')} />
+        <JeffDiagnostics
+          r={r}
+          unit={s.unit}
+          flip={() => setRule(rule === 'flat' ? 'jeffreys' : 'flat')}
+        />
       }
       explain={[
         [
@@ -130,5 +148,5 @@ export function Jeffreys() {
         ],
       ]}
     />
-  )
+  );
 }

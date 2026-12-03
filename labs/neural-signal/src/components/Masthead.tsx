@@ -1,13 +1,14 @@
-import { ids, info, type Id } from '../lab'
+import { type Id, ids, info } from '../lab';
+
 interface Props {
-  id: Id
-  embed: boolean
-  dark: boolean
-  present: boolean
-  onSelect: (id: Id) => void
-  onTheme: () => void
-  onPresent: () => void
-  onFormula: () => void
+  id: Id;
+  embed: boolean;
+  dark: boolean;
+  present: boolean;
+  onSelect: (id: Id) => void;
+  onTheme: () => void;
+  onPresent: () => void;
+  onFormula: () => void;
 }
 export function Masthead({
   id,
@@ -62,5 +63,5 @@ export function Masthead({
         </button>
       </div>
     </header>
-  )
+  );
 }

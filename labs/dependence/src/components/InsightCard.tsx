@@ -1,11 +1,11 @@
-import { MathFormula } from './MathFormula'
+import { MathFormula } from './MathFormula';
 export interface Insight {
-  title: string
-  text: string
-  tex: string
-  action: string
-  fixed: boolean
-  onClick: () => void
+  title: string;
+  text: string;
+  tex: string;
+  action: string;
+  fixed: boolean;
+  onClick: () => void;
 }
 export function InsightCard({ title, text, tex, action, fixed, onClick }: Insight) {
   return (
@@ -19,5 +19,5 @@ export function InsightCard({ title, text, tex, action, fixed, onClick }: Insigh
         {action} <span>→</span>
       </button>
     </section>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import type { LmmParams, SpatialParams, TemporalParams, ModuleId } from './types'
+import type { LmmParams, ModuleId, SpatialParams, TemporalParams } from './types';
 export const presets = {
   pseudorep: {
     seed: 2030,
@@ -76,16 +76,16 @@ export const presets = {
 } as const satisfies Record<
   string,
   {
-    seed: number
-    module: ModuleId
-    title: string
-    hint: string
-    params: LmmParams | SpatialParams | TemporalParams
+    seed: number;
+    module: ModuleId;
+    title: string;
+    hint: string;
+    params: LmmParams | SpatialParams | TemporalParams;
   }
->
-export type PresetId = keyof typeof presets
+>;
+export type PresetId = keyof typeof presets;
 export const defaultPreset: Record<ModuleId, PresetId> = {
   lmm: 'pseudorep',
   spatial: 'smooth_null',
   temporal: 'ar1_drift',
-}
+};

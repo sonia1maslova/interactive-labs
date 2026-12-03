@@ -1,4 +1,4 @@
-export type Theme = 'ivory' | 'obsidian'
+export type Theme = 'ivory' | 'obsidian';
 export const palettes = {
   ivory: {
     bgCanvas: '#FAF7F2',
@@ -54,5 +54,5 @@ export const palettes = {
     areaPos: 'rgba(59, 212, 162, 0.17)',
     areaNeg: 'rgba(255, 107, 107, 0.19)',
   },
-} as const
-export type Palette = { [K in keyof typeof palettes.ivory]: string }
+} as const;
+export type Palette = { [K in keyof typeof palettes.ivory]: string };

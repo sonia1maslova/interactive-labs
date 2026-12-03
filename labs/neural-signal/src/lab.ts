@@ -1,27 +1,27 @@
-import { analyzePac, pacPresets, type PacParams } from './engine/pac'
-import { analyzeSplice, splicePresets, type SpliceParams } from './engine/splice'
-import { analyzeGranger, grangerPresets, type GrangerParams } from './engine/granger'
-import { analyzeIrasa, irasaPresets, type IrasaParams } from './engine/irasa'
-export const ids = ['pac', 'splice', 'granger', 'aperiodic'] as const
-export type Id = (typeof ids)[number]
+import { analyzeGranger, type GrangerParams, grangerPresets } from './engine/granger';
+import { analyzeIrasa, type IrasaParams, irasaPresets } from './engine/irasa';
+import { analyzePac, type PacParams, pacPresets } from './engine/pac';
+import { analyzeSplice, type SpliceParams, splicePresets } from './engine/splice';
+export const ids = ['pac', 'splice', 'granger', 'aperiodic'] as const;
+export type Id = (typeof ids)[number];
 export type Config =
   | { id: 'pac'; p: PacParams }
   | { id: 'splice'; p: SpliceParams }
   | { id: 'granger'; p: GrangerParams }
-  | { id: 'aperiodic'; p: IrasaParams }
+  | { id: 'aperiodic'; p: IrasaParams };
 export function calculate(c: Config) {
   switch (c.id) {
     case 'pac':
-      return { ...c, d: analyzePac(c.p) }
+      return { ...c, d: analyzePac(c.p) };
     case 'splice':
-      return { ...c, d: analyzeSplice(c.p) }
+      return { ...c, d: analyzeSplice(c.p) };
     case 'granger':
-      return { ...c, d: analyzeGranger(c.p) }
+      return { ...c, d: analyzeGranger(c.p) };
     case 'aperiodic':
-      return { ...c, d: analyzeIrasa(c.p) }
+      return { ...c, d: analyzeIrasa(c.p) };
   }
 }
-export type Experiment = ReturnType<typeof calculate>
+export type Experiment = ReturnType<typeof calculate>;
 export const presets: Record<Id, Record<string, string>> = {
   pac: { asymmetry_trap: '尖锐波形 · 假 PAC', true_pac: '真实的 θ–γ 耦合' },
   splice: { seam_ringing: '跨试次接缝振铃', ringing_width: '振铃的时间宽度' },
@@ -30,17 +30,17 @@ export const presets: Record<Id, Record<string, string>> = {
     slope_tilt_trap: '斜率变化 · 假 γ 增强',
     true_gamma_plus_tilt: '斜率变化与真实 γ 峰',
   },
-}
+};
 export function getPreset(id: Id, key: string): Config {
   switch (id) {
     case 'pac':
-      return { id, p: { ...pacPresets[key as keyof typeof pacPresets] } }
+      return { id, p: { ...pacPresets[key as keyof typeof pacPresets] } };
     case 'splice':
-      return { id, p: { ...splicePresets[key as keyof typeof splicePresets] } }
+      return { id, p: { ...splicePresets[key as keyof typeof splicePresets] } };
     case 'granger':
-      return { id, p: { ...grangerPresets[key as keyof typeof grangerPresets] } }
+      return { id, p: { ...grangerPresets[key as keyof typeof grangerPresets] } };
     case 'aperiodic':
-      return { id, p: { ...irasaPresets[key as keyof typeof irasaPresets] } }
+      return { id, p: { ...irasaPresets[key as keyof typeof irasaPresets] } };
   }
 }
 export const info = {
@@ -92,14 +92,14 @@ export const info = {
     detail:
       '在 1.1 到 1.9 的九组比例上取中位数，得到背景估计。混合谱减去背景得到有正有负的振荡残差。原始谱与振荡谱各以条件 A 的对应频段功率为分母。若 A 的振荡残差非正，该百分比无定义。另将残差差值除以 A 的原始 γ 功率，便于比较绝对量级。',
   },
-}
+};
 export interface Knob {
-  key: string
-  name: string
-  min: number
-  max: number
-  step: number
-  unit?: string
+  key: string;
+  name: string;
+  min: number;
+  max: number;
+  step: number;
+  unit?: string;
 }
 const k = (key: string, name: string, min: number, max: number, step: number, unit = ''): Knob => ({
   key,
@@ -108,7 +108,7 @@ const k = (key: string, name: string, min: number, max: number, step: number, un
   max,
   step,
   unit,
-})
+});
 export const knobs: Record<Id, Knob[]> = {
   pac: [
     k('asymmetry', '波形尖锐度 κ', 0, 0.85, 0.01),
@@ -136,11 +136,11 @@ export const knobs: Record<Id, Knob[]> = {
     k('alphaAmp', '真实 α 振幅', 0, 1, 0.05),
     k('gammaAmp', '真实 γ 振幅', 0, 1, 0.05),
   ],
-}
-export const numeric = (c: Config, key: string): number => Reflect.get(c.p, key)
-export const signed = (v: number, n = 2) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(n)
-export const chance = (v: number) => (v < 0.001 ? '< 0.001' : v.toFixed(3))
-export type Metric = [string, string, string, string?]
+};
+export const numeric = (c: Config, key: string): number => Reflect.get(c.p, key);
+export const signed = (v: number, n = 2) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(n);
+export const chance = (v: number) => (v < 0.001 ? '< 0.001' : v.toFixed(3));
+export type Metric = [string, string, string, string?];
 export function metrics(e: Experiment): Metric[] {
   switch (e.id) {
     case 'pac':
@@ -154,14 +154,14 @@ export function metrics(e: Experiment): Metric[] {
         ],
         ['谐波畸变比', (e.d.harmonicRatio * 100).toFixed(1) + '%', '2–4 次谐波 / 基频'],
         ['有效高频真实幅值', e.p.trueGamma.toFixed(2), '36 Hz 载波', 'ok'],
-      ]
+      ];
     case 'splice':
       return [
         ['接缝附近 γ 功率', e.d.seamPower.toPrecision(3), '接缝 ±35 ms'],
         ['试次内部 γ 功率', e.d.interiorPower.toPrecision(3), '距接缝 ≥180 ms'],
         ['接缝 / 内部', e.d.ratio.toFixed(2) + '×', '25–55 Hz', e.d.ratio > 3 ? 'danger' : 'ok'],
         ['阶数 / 小波周期', e.p.filterOrder + ' / ' + e.p.cycles, 'FIR / Morlet'],
-      ]
+      ];
     case 'granger':
       return [
         [
@@ -181,7 +181,7 @@ export function metrics(e: Experiment): Metric[] {
           e.d.forward.net * e.d.reversed.net < 0 ? '净方向翻转' : '净方向同号',
           e.d.forward.net * e.d.reversed.net < 0 ? 'ok' : 'danger',
         ],
-      ]
+      ];
     case 'aperiodic':
       return [
         [
@@ -198,6 +198,6 @@ export function metrics(e: Experiment): Metric[] {
         ],
         ['估计斜率 χ̂A', e.d.a.slope.toFixed(2), '条件 A · 4–50 Hz'],
         ['估计斜率 χ̂B', e.d.b.slope.toFixed(2), '条件 B · 4–50 Hz'],
-      ]
+      ];
   }
 }

@@ -1,23 +1,23 @@
-import { useLayoutEffect, useRef } from 'react'
-import { sigmaHeatmap } from '../render/sigmaHeatmap'
-import { palettes } from '../render/colormaps'
-import type { DiagnosticReport } from '../engine/types'
-export const pText = (v: number) => (v < 0.001 ? '< 0.001' : v.toFixed(3))
+import { useLayoutEffect, useRef } from 'react';
+import type { DiagnosticReport } from '../engine/types';
+import { palettes } from '../render/colormaps';
+import { sigmaHeatmap } from '../render/sigmaHeatmap';
+export const pText = (v: number) => (v < 0.001 ? '< 0.001' : v.toFixed(3));
 export function SigmaCard({
   d,
   dark,
   naive,
   structure,
 }: {
-  d: DiagnosticReport
-  dark: boolean
-  naive: boolean
-  structure: string
+  d: DiagnosticReport;
+  dark: boolean;
+  naive: boolean;
+  structure: string;
 }) {
-  const ref = useRef<HTMLCanvasElement>(null)
+  const ref = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
-    sigmaHeatmap(ref.current!, d.matrix, palettes[dark ? 'dark' : 'light'], naive)
-  }, [d.matrix, dark, naive])
+    sigmaHeatmap(ref.current!, d.matrix, palettes[dark ? 'dark' : 'light'], naive);
+  }, [d.matrix, dark, naive]);
   return (
     <section className="diag-card sigma-card">
       <h2>
@@ -70,5 +70,5 @@ export function SigmaCard({
         </div>
       </div>
     </section>
-  )
+  );
 }

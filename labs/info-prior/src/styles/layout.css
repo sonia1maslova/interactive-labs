@@ -89,14 +89,14 @@ small.atlas,
   flex-shrink: 0;
 }
 .brand h1 {
-  font: 700 17px/1.25 var(--serif);
+  font: 700 17px / 1.25 var(--serif);
   letter-spacing: 0.025em;
 }
 .atlas {
   display: block;
   color: var(--ink-secondary);
   font:
-    11px/1.1 Georgia,
+    11px / 1.1 Georgia,
     serif;
   letter-spacing: 0.055em;
 }
@@ -131,7 +131,7 @@ small.atlas,
   font-size: 13px;
   white-space: nowrap;
 }
-.masthead nav button[aria-pressed='true'] {
+.masthead nav button[aria-pressed="true"] {
   border-color: var(--accent-primary);
   color: var(--accent-primary);
   font-weight: 650;
@@ -190,7 +190,7 @@ kbd {
 }
 .control-group h2,
 .diag-heading h2 {
-  font: 700 16px/1.35 var(--serif);
+  font: 700 16px / 1.35 var(--serif);
 }
 .presets {
   display: grid;
@@ -228,12 +228,12 @@ kbd {
   font-size: 12px;
   line-height: 1.6;
 }
-.preset[aria-pressed='true'] {
+.preset[aria-pressed="true"] {
   border-color: var(--accent-primary);
   background: var(--accent-primary-soft);
   color: var(--accent-primary);
 }
-.preset[aria-pressed='true'] svg {
+.preset[aria-pressed="true"] svg {
   stroke: var(--accent-primary);
 }
 .slider {
@@ -275,7 +275,11 @@ kbd {
 .slider input::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 3px;
-  background: linear-gradient(to right, var(--accent-primary) var(--fill), var(--border-strong) var(--fill));
+  background: linear-gradient(
+    to right,
+    var(--accent-primary) var(--fill),
+    var(--border-strong) var(--fill)
+  );
 }
 .slider input::-webkit-slider-thumb {
   appearance: none;
@@ -314,7 +318,7 @@ kbd {
   font-size: 12px;
   padding: 5px 8px;
 }
-.seg button[aria-pressed='true'] {
+.seg button[aria-pressed="true"] {
   background: var(--accent-primary-soft);
   color: var(--accent-primary);
   font-weight: 650;
@@ -530,7 +534,7 @@ kbd {
   color: var(--ink-secondary);
 }
 .kpis dd {
-  font: 500 26px/1.3 var(--mono);
+  font: 500 26px / 1.3 var(--mono);
   margin-top: 3px;
 }
 .diag-panel,
@@ -539,7 +543,7 @@ kbd {
 }
 .diag-panel h3,
 .intuition h3 {
-  font: 700 16px/1.38 var(--serif);
+  font: 700 16px / 1.38 var(--serif);
 }
 .diag-panel > header {
   margin-bottom: 10px;
@@ -684,7 +688,7 @@ kbd {
   margin-top: 5px;
 }
 .verdict {
-  font: 700 22px/1.3 var(--serif);
+  font: 700 22px / 1.3 var(--serif);
   margin: 5px 0;
 }
 .gauge {
@@ -856,13 +860,13 @@ dialog .formula {
     align-items: start;
   }
   .diagnostics {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
   }
   .diag-heading {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
   }
   .stage {
     height: 720px;
@@ -895,7 +899,7 @@ dialog .formula {
     padding: 7px 10px 0;
   }
   .masthead nav {
-    grid-column: 1/-1;
+    grid-column: 1 / -1;
     grid-row: 2;
     justify-content: center;
   }

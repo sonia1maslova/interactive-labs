@@ -11,7 +11,7 @@ body,
 .app {
   background: var(--bg-page);
   color: var(--ink-primary);
-  font: 13px/1.45 var(--font-sans);
+  font: 13px / 1.45 var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
 button,
@@ -132,7 +132,7 @@ svg text,
   flex: none;
 }
 h1 {
-  font: 600 17px/1.2 var(--font-serif);
+  font: 600 17px / 1.2 var(--font-serif);
   letter-spacing: 0.02em;
 }
 .brand-sub {
@@ -153,7 +153,7 @@ h1 {
   color: var(--ink-secondary);
   font-size: 12px;
 }
-.masthead nav button[aria-pressed='true'] {
+.masthead nav button[aria-pressed="true"] {
   background: var(--accent-primary-soft);
   color: var(--accent-primary);
   border-color: color-mix(in srgb, var(--accent-primary) 32%, transparent);
@@ -227,8 +227,8 @@ h1 {
 .algos small {
   font-size: 10px;
 }
-.algos button[aria-pressed='true'],
-.targets button[aria-pressed='true'] {
+.algos button[aria-pressed="true"],
+.targets button[aria-pressed="true"] {
   background: var(--accent-primary-soft);
   border-color: color-mix(in srgb, var(--accent-primary) 37%, transparent);
   color: var(--accent-primary);
@@ -258,7 +258,7 @@ h1 {
   border-radius: 50%;
   border: 1px solid var(--border-strong);
 }
-.targets button[aria-pressed='true'] i {
+.targets button[aria-pressed="true"] i {
   background: var(--accent-primary);
   border-color: var(--accent-primary);
 }
@@ -315,7 +315,7 @@ h1 {
   border-radius: 4px;
   color: var(--ink-secondary);
 }
-.segments button[aria-pressed='true'] {
+.segments button[aria-pressed="true"] {
   color: var(--accent-primary);
   background: var(--bg-surface);
   border-color: var(--border-subtle);
@@ -377,7 +377,7 @@ h1 {
   padding: 2px;
 }
 .track:before {
-  content: '';
+  content: "";
   display: block;
   width: 9px;
   height: 9px;
@@ -754,7 +754,7 @@ h1 {
   background: var(--bg-surface);
   white-space: pre-line;
   color: var(--ink-primary);
-  font: 11px/1.55 var(--font-sans);
+  font: 11px / 1.55 var(--font-sans);
 }
 .kpi:hover .metric-tip,
 .kpi:focus-visible .metric-tip {
@@ -860,7 +860,7 @@ h1 {
   border-left-color: var(--semantic-danger);
 }
 .insight h3 {
-  font: 600 14.5px/1.35 var(--font-serif);
+  font: 600 14.5px / 1.35 var(--font-serif);
 }
 .insight p {
   color: var(--ink-secondary);
@@ -1052,7 +1052,7 @@ h1 {
     grid-template-columns: 225px minmax(0, 1fr);
   }
   .rail {
-    grid-row: 1/3;
+    grid-row: 1 / 3;
   }
   .stage-column {
     height: 75vh;
@@ -1210,11 +1210,14 @@ h1 {
   border: 1px solid var(--border-subtle);
   border-radius: 99px;
   color: var(--ink-secondary);
-  font: 12px/1.4 system-ui, sans-serif;
+  font:
+    12px / 1.4 system-ui,
+    sans-serif;
   text-decoration: none;
   white-space: nowrap;
 }
-.brand .hub-back:hover, .brand .hub-back:focus-visible {
+.brand .hub-back:hover,
+.brand .hub-back:focus-visible {
   color: var(--accent-primary);
   background: var(--bg-surface-subtle);
   border-color: currentColor;

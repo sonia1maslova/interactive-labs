@@ -1,4 +1,4 @@
-[data-theme='ivory'] {
+[data-theme="ivory"] {
   --bg-canvas: #faf7f2;
   --bg-panel: #f4efe6;
   --bg-header: #f7f3ec;
@@ -25,7 +25,7 @@
   --math-area-pos: rgba(17, 138, 98, 0.14);
   --math-area-neg: rgba(209, 72, 62, 0.16);
 }
-[data-theme='obsidian'] {
+[data-theme="obsidian"] {
   --bg-canvas: #090d16;
   --bg-panel: #0d1320;
   --bg-header: #0b101c;

@@ -1,11 +1,11 @@
-import { histogram, type Calibration } from '../engine/types'
+import { type Calibration, histogram } from '../engine/types';
 export function PValueHist({ data }: { data: Calibration }) {
-  const a = histogram(data.naive),
-    b = histogram(data.correct),
-    n = data.naive.length,
-    max = Math.max(n / 5, ...a, ...b),
-    base = 62,
-    height = 48
+  const a = histogram(data.naive);
+  const b = histogram(data.correct);
+  const n = data.naive.length;
+  const max = Math.max(n / 5, ...a, ...b);
+  const base = 62;
+  const height = 48;
   return (
     <div className="hist">
       <div className="section-caption">
@@ -55,5 +55,5 @@ export function PValueHist({ data }: { data: Calibration }) {
         </text>
       </svg>
     </div>
-  )
+  );
 }

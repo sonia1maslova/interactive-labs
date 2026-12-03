@@ -1,14 +1,14 @@
-import { type Vec2, col, dot } from '../math/mat2'
-import { project, qr, regress, transpose, mm } from '../math/qrProjection'
-import { MathFormula } from '../components/MathFormula'
-import { fmt, matrixTex } from './types'
-import { Editor, Presets, Readings, Section, Toggle, type PanelProps } from './PanelParts'
+import { MathFormula } from '../components/MathFormula';
+import { col, dot, type Vec2 } from '../math/mat2';
+import { mm, project, qr, regress, transpose } from '../math/qrProjection';
+import { Editor, type PanelProps, Presets, Readings, Section, Toggle } from './PanelParts';
+import { fmt, matrixTex } from './types';
 export function ProjectionQrPanel(props: PanelProps) {
-  const { s, set } = props,
-    a = col(s.A, 0),
-    b = col(s.A, 1)
+  const { s, set } = props;
+  const a = col(s.A, 0);
+  const b = col(s.A, 1);
   if (s.sub === 'lsq') {
-    const f = regress(s.points)
+    const f = regress(s.points);
     return (
       <>
         <Section title="拟合直线">
@@ -50,19 +50,19 @@ export function ProjectionQrPanel(props: PanelProps) {
           }
         />
       </>
-    )
+    );
   }
   if (s.sub === 'qr') {
     const { Q, R } = qr([
-        [s.A[0], s.A[1]],
-        [s.A[2], s.A[3]],
-      ]),
-      n = R.length
+      [s.A[0], s.A[1]],
+      [s.A[2], s.A[3]],
+    ]);
+    const n = R.length;
     const error = Math.hypot(
       ...mm(transpose(Q), Q)
         .flat()
         .map((x, i) => x - +(i % (n + 1) === 0)),
-    )
+    );
     return (
       <>
         <Editor {...props} labels={['a₁', 'a₂']} />
@@ -91,14 +91,14 @@ export function ProjectionQrPanel(props: PanelProps) {
           }
         />
       </>
-    )
+    );
   }
   const { P, bHat, e } = project(
-      a.map((x) => [x]),
-      b,
-    ),
-    p2 = mm(P, P)
-  const zero = Math.hypot(...a) === 0
+    a.map((x) => [x]),
+    b,
+  );
+  const p2 = mm(P, P);
+  const zero = Math.hypot(...a) === 0;
   return (
     <>
       <Editor {...props} labels={['a', 'b']} symbol="B" />
@@ -139,5 +139,5 @@ export function ProjectionQrPanel(props: PanelProps) {
         }
       />
     </>
-  )
+  );
 }

@@ -51,32 +51,32 @@ export const palettes = {
       '#A3E635',
     ],
   },
-}
-export type Palette = typeof palettes.light
-const channels = new Map<string, number[]>()
+};
+export type Palette = typeof palettes.light;
+const channels = new Map<string, number[]>();
 function rgb(hex: string) {
-  let x = channels.get(hex)
+  let x = channels.get(hex);
   if (!x) {
-    x = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16))
-    channels.set(hex, x)
+    x = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+    channels.set(hex, x);
   }
-  return x
+  return x;
 }
 export function blend(a: string, b: string, f: number, light = 1) {
-  const u = rgb(a),
-    v = rgb(b),
-    t = Math.max(0, Math.min(1, f))
+  const u = rgb(a);
+  const v = rgb(b);
+  const t = Math.max(0, Math.min(1, f));
   return (
     'rgb(' +
     u.map((c, i) => Math.round(Math.min(255, light * (c + (v[i] - c) * t)))).join(',') +
     ')'
-  )
+  );
 }
 export const sigmaColor = (v: number, p: Palette) =>
   v < 0
     ? blend(p.bg, p.indigo, -v)
     : v < 0.5
       ? blend(p.bg, p.amber, 2 * v)
-      : blend(p.amber, p.accent, 2 * v - 1)
+      : blend(p.amber, p.accent, 2 * v - 1);
 export const fieldColor = (v: number, p: Palette, light = 1) =>
-  blend(p.neutral, v < 0 ? p.accent : p.danger, Math.abs(v) / 2.5, light)
+  blend(p.neutral, v < 0 ? p.accent : p.danger, Math.abs(v) / 2.5, light);

@@ -1,14 +1,17 @@
-import { ChartSvg } from './ChartSvg'
+import { ChartSvg } from './ChartSvg';
 export function AcfChart({ acf, n }: { acf: number[]; n: number }) {
-  if (!acf.length)
-    return <div className="chart-empty">{n ? '链内尚无波动，暂无法估计自相关。' : '等待预热后样本'}</div>
-  const band = 1.96 / Math.sqrt(n),
-    low = Math.min(-0.12, -band, ...acf),
-    top = Math.max(1, band)
+  if (!acf.length) {
+    return (
+      <div className="chart-empty">{n ? '链内尚无波动，暂无法估计自相关。' : '等待预热后样本'}</div>
+    );
+  }
+  const band = 1.96 / Math.sqrt(n);
+  const low = Math.min(-0.12, -band, ...acf);
+  const top = Math.max(1, band);
   return (
     <ChartSvg label="滞后 0 到 30 的样本自相关">
       {(height) => {
-        const y = (v: number) => 6 + ((top - v) / (top - low)) * Math.max(8, height - 23)
+        const y = (v: number) => 6 + ((top - v) / (top - low)) * Math.max(8, height - 23);
         return (
           <>
             <rect
@@ -46,8 +49,8 @@ export function AcfChart({ acf, n }: { acf: number[]; n: number }) {
               </text>
             ))}
           </>
-        )
+        );
       }}
     </ChartSvg>
-  )
+  );
 }

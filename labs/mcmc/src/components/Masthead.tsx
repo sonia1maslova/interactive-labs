@@ -1,6 +1,6 @@
-import { presetNames } from '../engine/presets'
-import type { PresetId } from '../engine/types'
-import type { Theme } from '../render/colormap'
+import { presetNames } from '../engine/presets';
+import type { PresetId } from '../engine/types';
+import type { Theme } from '../render/colormap';
 export function Masthead({
   activePreset,
   theme,
@@ -8,18 +8,21 @@ export function Masthead({
   toggle,
   open,
 }: {
-  activePreset: PresetId | null
-  theme: Theme
-  select: (id: PresetId) => void
-  toggle: () => void
-  open: () => void
+  activePreset: PresetId | null;
+  theme: Theme;
+  select: (id: PresetId) => void;
+  toggle: () => void;
+  open: () => void;
 }) {
   return (
     <header className="masthead">
       <div className="brand">
-        {typeof window !== 'undefined' && window.location.protocol !== 'file:' &&
+        {typeof window !== 'undefined' &&
+          window.location.protocol !== 'file:' &&
           new URLSearchParams(window.location.search).get('embed') !== '1' && (
-            <a className="hub-back" href="../" title="返回全部实验室">← 总览</a>
+            <a className="hub-back" href="../" title="返回全部实验室">
+              ← 总览
+            </a>
           )}
         <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
           <g fill="none" stroke="currentColor" strokeWidth="1.35" transform="rotate(-38 16 16)">
@@ -55,5 +58,5 @@ export function Masthead({
         </button>
       </div>
     </header>
-  )
+  );
 }

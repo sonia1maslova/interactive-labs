@@ -1,30 +1,30 @@
-import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react'
-import { Group, PresetCard, Toggle, type Preset } from './Controls'
-import { MathFormula } from './MathFormula'
-import type { Module } from './Masthead'
-import type { Unit } from '../engine/quadrature'
+import { createContext, type ReactNode, useContext, useEffect, useRef } from 'react';
+import type { Unit } from '../engine/quadrature';
+import { Group, type Preset, PresetCard, Toggle } from './Controls';
+import type { Module } from './Masthead';
+import { MathFormula } from './MathFormula';
 
 export const choices: Record<Module, Preset[]> = {
   entropy: ['kl_asymmetry', 'mutual_info'],
   jeffreys: ['flat_trap', 'arcsin_geometry', 'variance_scale'],
   conjugate: ['prior_vs_data', 'surprise_spike'],
-}
+};
 export interface Session {
-  module: Module
-  preset: Preset
-  choose: (p: Preset) => void
-  unit: Unit
-  setUnit: (u: Unit) => void
-  dark: boolean
-  playing: boolean
-  play: (v: boolean) => void
-  modal: boolean
-  close: () => void
+  module: Module;
+  preset: Preset;
+  choose: (p: Preset) => void;
+  unit: Unit;
+  setUnit: (u: Unit) => void;
+  dark: boolean;
+  playing: boolean;
+  play: (v: boolean) => void;
+  modal: boolean;
+  close: () => void;
 }
-export const SessionContext = createContext<Session | null>(null)
-export const useSession = () => useContext(SessionContext)!
+export const SessionContext = createContext<Session | null>(null);
+export const useSession = () => useContext(SessionContext)!;
 export function Playback() {
-  const { playing, play } = useSession()
+  const { playing, play } = useSession();
   return (
     <button
       className="play"
@@ -34,9 +34,9 @@ export function Playback() {
     >
       {playing ? 'Ⅱ 暂停' : '▶ 播放'} <kbd>Space</kbd>
     </button>
-  )
+  );
 }
-export type Explanation = [string, string, string]
+export type Explanation = [string, string, string];
 export function LabLayout({
   controls,
   stage,
@@ -45,19 +45,22 @@ export function LabLayout({
   resetLabel = '↺ 重置参数',
   explain,
 }: {
-  controls: ReactNode
-  stage: ReactNode
-  diag: ReactNode
-  reset: () => void
-  resetLabel?: string
-  explain: Explanation[]
+  controls: ReactNode;
+  stage: ReactNode;
+  diag: ReactNode;
+  reset: () => void;
+  resetLabel?: string;
+  explain: Explanation[];
 }) {
-  const s = useSession(),
-    dialog = useRef<HTMLDialogElement>(null)
+  const s = useSession();
+  const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
-    if (s.modal) dialog.current?.showModal()
-    else dialog.current?.close()
-  }, [s.modal])
+    if (s.modal) {
+      dialog.current?.showModal();
+    } else {
+      dialog.current?.close();
+    }
+  }, [s.modal]);
   return (
     <main className="workbench">
       <aside className="rail" aria-label="实验控制">
@@ -99,7 +102,9 @@ export function LabLayout({
         ref={dialog}
         onCancel={s.close}
         onClick={(e) => {
-          if (e.target === e.currentTarget) s.close()
+          if (e.target === e.currentTarget) {
+            s.close();
+          }
         }}
         aria-labelledby="formula-title"
       >
@@ -120,5 +125,5 @@ export function LabLayout({
         </article>
       </dialog>
     </main>
-  )
+  );
 }

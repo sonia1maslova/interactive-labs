@@ -1,5 +1,6 @@
-import { defaults } from './targets'
-import type { Config, PresetId } from './types'
+import { defaults } from './targets';
+import type { Config, PresetId } from './types';
+
 const base: Config = {
   ...defaults,
   target: 'correlated_gaussian',
@@ -15,7 +16,7 @@ const base: Config = {
   seed: 42,
   speed: 'medium',
   initialBurst: 240,
-}
+};
 export const presets: Record<PresetId, Config> = {
   canyon: { ...base },
   explosion: {
@@ -50,11 +51,11 @@ export const presets: Record<PresetId, Config> = {
     warmup: 120,
     initialBurst: 280,
   },
-}
+};
 export const presetNames: Record<PresetId, string> = {
   canyon: '峡谷漫步',
   explosion: '步长爆炸',
   funnel: '漏斗魔咒',
   bimodal: '双峰困陷',
   regression: '交互回归',
-}
+};

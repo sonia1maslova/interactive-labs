@@ -1,18 +1,18 @@
-import type { ModuleId } from '../engine/types'
+import type { ModuleId } from '../engine/types';
 export const modules: { id: ModuleId; num: string; name: string }[] = [
   { id: 'lmm', num: '01', name: '嵌套 · LMM' },
   { id: 'spatial', num: '02', name: '空间 · Spin & Moran' },
   { id: 'temporal', num: '03', name: '时间 · AR(1) 预白化' },
-]
+];
 interface Props {
-  module: ModuleId
-  dark: boolean
-  embed: boolean
-  present: boolean
-  onModule: (id: ModuleId) => void
-  onTheme: () => void
-  onPresent: () => void
-  onFormula: () => void
+  module: ModuleId;
+  dark: boolean;
+  embed: boolean;
+  present: boolean;
+  onModule: (id: ModuleId) => void;
+  onTheme: () => void;
+  onPresent: () => void;
+  onFormula: () => void;
 }
 export function Masthead({
   module,
@@ -65,5 +65,5 @@ export function Masthead({
         </button>
       </div>
     </header>
-  )
+  );
 }

@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
 
 // A single classic script can load from file:// as well as from a nested web path.
 export default defineConfig({
@@ -15,11 +15,13 @@ export default defineConfig({
       name: 'katex-font-display',
       enforce: 'pre',
       transform(css, id) {
-        if (!id.split('?')[0].endsWith('/katex/dist/katex.min.css')) return
+        if (!id.split('?')[0].endsWith('/katex/dist/katex.min.css')) {
+          return;
+        }
         return css.replace(/@font-face\s*\{([^}]*)\}/g, (_, declarations: string) => {
-          const rest = declarations.replace(/font-display\s*:[^;}]*(?:;|$)/gi, '')
-          return '@font-face{font-display:swap;' + rest + '}'
-        })
+          const rest = declarations.replace(/font-display\s*:[^;}]*(?:;|$)/gi, '');
+          return '@font-face{font-display:swap;' + rest + '}';
+        });
       },
     },
     {
@@ -36,4 +38,4 @@ export default defineConfig({
       },
     },
   ],
-})
+});

@@ -16,12 +16,12 @@
   --semantic-danger-soft: rgba(214, 59, 47, 0.1);
   --accent-amber: #c97a16;
   --accent-indigo: #5b4b8a;
-  --serif: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', SimSun, serif;
-  --sans: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
-  --mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Noto Sans SC', monospace;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Code", Consolas, "Noto Sans SC", monospace;
   color-scheme: light;
 }
-[data-theme='dark'] {
+[data-theme="dark"] {
   --bg-page: #11161d;
   --bg-surface: #181f29;
   --bg-surface-subtle: #212a36;
